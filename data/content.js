@@ -14,7 +14,7 @@ window.SITE = {
   "authorName": "Abdulfatah Habeeb",
   "role": "AI safety & evaluations researcher · Mechatronics engineer · Community builder",
   "status": "Paper accepted at the GlobalSouthAI workshop, NeurIPS 2026",
-  "headline": "I work on how to evaluate AI systems for safety, from language models today to **robots** tomorrow, and help build the **AI safety** community across Nigeria and the Global South.",
+  "headline": "I evaluate AI systems for safety, build products for Nigerian users, and help grow the AI safety community across Nigeria and the Global South.",
   "location": "Abuja, Nigeria",
   "timezone": "Africa/Lagos",
   "email": "habeebabdulfatahh@gmail.com",
@@ -22,23 +22,11 @@ window.SITE = {
   "photo": "",
   "cv": "",
   "cvUpdated": "",
-  "about": "I'm Habeeb, a final-year Mechatronics Engineering student at Ahmadu Bello University (ABU), Zaria, and an AI safety and evaluations researcher. My work sits where three things meet: technical AI evaluations, embedded and physical systems, and building AI safety communities in the Global South.\n\nI'm first author of a paper on how mental-health language models respond to localized African English, accepted to the GlobalSouthAI workshop at NeurIPS 2026. I've built evaluation harnesses as a research intern at HeyLina.ai, and I co-founded AI Safety Hub Nigeria, a community of more than 250 members.\n\nAlongside research I build products, from Shapam, an interstate ride-booking app for Nigeria's motor parks, to KABUT, an open, low-bandwidth live quiz platform. Long term, I want to become a leading AI safety researcher, specialising in evaluations for physical and robotic systems.",
+  "about": "I'm Habeeb, an AI safety and evaluations researcher and a final-year Mechatronics Engineering student at Ahmadu Bello University (ABU). My work sits where three things meet: technical AI evaluations, embedded and physical systems, and building AI safety communities in the Global South.\n\nI'm first author of a paper on how mental-health language models respond to localized African English, accepted to the GlobalSouthAI workshop at NeurIPS 2026. At HeyLina.ai I build evaluation harnesses that probe model behaviour in emotionally sensitive conversations, and I co-founded AI Safety Hub Nigeria, a community of more than 250 members.\n\nI also build products, from Shapam, interstate ride booking for Nigeria's motor parks, to KABUT, an open, low-bandwidth live quiz platform. Long term, I want to specialise in evaluations for physical and robotic systems.",
   "facts": [
    {
     "label": "Studying",
     "value": "B.Eng. Mechatronics Engineering, ABU (expected 2027)"
-   },
-   {
-    "label": "Focus",
-    "value": "AI evaluations, from language models to robots"
-   },
-   {
-    "label": "Also",
-    "value": "AI governance for the Global South"
-   },
-   {
-    "label": "Community",
-    "value": "Co-founder, AI Safety Hub Nigeria (250+ members)"
    },
    {
     "label": "Languages",
@@ -66,6 +54,25 @@ window.SITE = {
    {
     "label": "Languages",
     "value": "English, Hausa and Yoruba (native); Arabic (professional working)"
+   }
+  ],
+  "tagline": "AI safety & evaluations · Mechatronics · Community building",
+  "highlights": [
+   {
+    "label": "NeurIPS 2026",
+    "value": "First-author paper at the GlobalSouthAI workshop"
+   },
+   {
+    "label": "250+",
+    "value": "members in AI Safety Hub Nigeria, which I co-founded"
+   },
+   {
+    "label": "3",
+    "value": "AI safety and EA communities founded in Nigeria"
+   },
+   {
+    "label": "1 of 150",
+    "value": "Non-Trivial Fellows, from 10,000+ applicants"
    }
   ]
  },
@@ -186,132 +193,131 @@ window.SITE = {
  ],
  "research": [
   {
-   "id": "dhkvovl",
-   "key": "ml",
-   "title": "AI evaluations",
-   "blurb": "How we measure what AI systems can do and whether they behave safely: the science of evals, sandbagging and capability elicitation, and evaluations that hold up across languages and cultures, including African Englishes and Pidgin.",
-   "keywords": [
-    "Science of evals",
-    "Sandbagging",
-    "Capability elicitation",
-    "LLM-as-judge",
-    "Localized evaluation"
-   ]
+   "id": "iw70elq",
+   "title": "Science of evaluations",
+   "blurb": "Methodology for AI evaluations: how to measure what models can do, and whether they behave safely."
   },
   {
-   "id": "ze9wjaf",
-   "key": "robo",
-   "title": "Physical systems & robotics",
-   "blurb": "My long-term focus: evaluations for AI in physical and robotic systems, building on a mechatronics background in embedded systems, robotics and drones.",
-   "keywords": [
-    "Robot evaluations",
-    "Embedded systems",
-    "Drones",
-    "Mechatronics"
-   ]
+   "id": "0p6q60x",
+   "title": "Sandbagging & capability elicitation",
+   "blurb": "Detecting strategic underperformance and model tampering, so evaluations show a model's true capabilities."
   },
   {
-   "id": "25uj59q",
-   "key": "neuro",
-   "title": "Neuroscience for AI safety",
-   "blurb": "Bringing methods from neuroscience to AI interpretability and safety, drawing on training at the TReND-CaMinA school in machine learning and computational neuroscience.",
-   "keywords": [
-    "Interpretability",
-    "Computational neuroscience",
-    "Neural data analysis"
-   ]
+   "id": "5z1rbxk",
+   "title": "Localized evaluation",
+   "blurb": "Multilingual and culturally localized evaluation, including African Englishes and Nigerian Pidgin."
+  },
+  {
+   "id": "uqzqcp1",
+   "title": "AI governance for the Global South",
+   "blurb": "Policy that gives countries like Nigeria a meaningful voice in how frontier AI is governed."
+  },
+  {
+   "id": "tx6rae1",
+   "title": "Evaluations for physical systems",
+   "blurb": "My long-term focus: evaluating AI that acts in the world, in robots, drones and other physical systems."
+  },
+  {
+   "id": "ay8d3qf",
+   "title": "Neuroscience for interpretability",
+   "blurb": "Applying methods from neuroscience to AI interpretability and safety."
   }
  ],
  "projects": [
   {
    "id": "5h8cvk7",
    "year": "",
-   "tags": [],
    "featured": true,
    "summary": "Interstate ride booking for Nigeria's motor parks: book a seat ahead and get matched to a car in the park queue, so cars leave full instead of waiting hours to fill.",
    "links": {
     "website": "https://shapam.vercel.app"
    },
    "title": "Shapam",
-   "body": "Travellers book a seat ahead of time on routes like Zaria–Abuja and are matched to a car in the park queue at their chosen departure time, so cars leave full instead of waiting hours to fill.\n\nShapam is built on top of the existing park and union system rather than around it.\n\n## Planned\n\n- Same-day parcel delivery\n- Live trip tracking for family\n- A pilot route of Kano–Zaria–Kaduna–Abuja\n\n## Status\n\nThe landing page is live and the MVP is in progress, in partnership with park unions."
+   "body": "Travellers book a seat ahead of time on routes like Zaria–Abuja and are matched to a car in the park queue at their chosen departure time, so cars leave full instead of waiting hours to fill.\n\nShapam is built on top of the existing park and union system rather than around it.\n\n## Planned\n\n- Same-day parcel delivery\n- Live trip tracking for family\n- A pilot route of Kano–Zaria–Kaduna–Abuja\n\n## Status\n\nThe landing page is live and the MVP is in progress, in partnership with park unions.",
+   "kind": "product",
+   "status": "In build",
+   "domain": "Mobility"
   },
   {
    "id": "c6whctv",
    "year": "",
-   "tags": [],
    "featured": true,
    "summary": "An open, low-bandwidth live quiz platform, built from scratch so teachers and organisers aren't blocked by paywalls.",
    "links": {
     "website": "https://kabutquiz.duckdns.org"
    },
    "title": "KABUT",
-   "body": "A live quiz platform in the style of Kahoot, built from scratch so teachers and organisers aren't blocked by paywalls.\n\n- Designed for 2G/3G networks and low-end Android phones\n- Accuracy-first scoring\n- Sessions survive a host disconnect\n\n## Status\n\nShipped; preparing a Product Hunt launch."
+   "body": "A live quiz platform in the style of Kahoot, built from scratch so teachers and organisers aren't blocked by paywalls.\n\n- Designed for 2G/3G networks and low-end Android phones\n- Accuracy-first scoring\n- Sessions survive a host disconnect\n\n## Status\n\nShipped; preparing a Product Hunt launch.",
+   "kind": "product",
+   "status": "Live",
+   "domain": "Education"
   },
   {
    "id": "lkebats",
-   "year": "",
-   "tags": [
-    "ml"
-   ],
+   "year": 2025,
    "featured": true,
    "summary": "An AI grant proposal evaluator that simulates an effective altruism fund manager, scoring proposals against a research-based rubric and giving feedback before you submit.",
    "links": {
     "website": "https://graev.netlify.app",
     "code": "https://github.com/Habeeb-A/Grant-Evaluator"
    },
-   "title": "Graev"
+   "title": "Graev",
+   "kind": "product",
+   "status": "Live",
+   "domain": "AI tool · Grantmaking"
   },
   {
    "id": "cpe0mjb",
    "year": "",
-   "tags": [],
    "featured": true,
-   "summary": "Your year, written by your friends: an anonymous-link app where friends say what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027. In build.",
+   "summary": "Your year, written by your friends: an anonymous-link app where friends say what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027.",
    "links": {},
    "title": "Hindsight",
-   "body": "A shareable anonymous-link app for the end of the year. Friends tell you what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027.\n\n- A “Wrapped by your friends” animated story\n- Share cards for every platform\n\n## Status\n\nIn build."
+   "body": "A shareable anonymous-link app for the end of the year. Friends tell you what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027.\n\n- A “Wrapped by your friends” animated story\n- Share cards for every platform\n\n## Status\n\nIn build.",
+   "kind": "product",
+   "status": "In build",
+   "domain": "Social"
   },
   {
    "id": "0g3bqc9",
-   "year": "",
-   "tags": [
-    "ml"
-   ],
+   "year": 2026,
    "featured": false,
    "summary": "A black-box benchmark for detecting sandbagging (strategic underperformance) in Gemini 2.5. It reported an honest null result.",
    "links": {
     "code": "https://github.com/Habeeb-A/sandbagbench-lite"
    },
-   "title": "SandbagBench-Lite"
+   "title": "SandbagBench-Lite",
+   "kind": "research",
+   "status": "Complete",
+   "domain": "AI evaluations"
   },
   {
    "id": "dgr6tyl",
-   "year": "",
-   "tags": [
-    "ml"
-   ],
+   "year": 2026,
    "featured": false,
    "summary": "An AGI learning benchmark measuring how well models onboard to, and adapt in, novel domains.",
    "links": {
     "code": "https://github.com/Habeeb-A/NOVA-AGI-Benchmark"
    },
-   "title": "NOVA: Novel domain Onboarding and Verification of Adaptation"
+   "title": "NOVA: Novel domain Onboarding and Verification of Adaptation",
+   "kind": "research",
+   "status": "",
+   "domain": "AI evaluations"
   },
   {
    "id": "bo4rndd",
-   "year": "",
-   "tags": [
-    "ml"
-   ],
+   "year": 2026,
    "featured": false,
-   "summary": "Ongoing. Contributing to a multi-researcher scoping review of AI risks in religious contexts, which feeds an evaluation of draft Constitutional Principles. My focus: literature attributing religious AI risks to specific causes, and black-box methods for surfacing bias in models.",
+   "summary": "Contributing to a multi-researcher scoping review of AI risks in religious contexts, which feeds an evaluation of draft Constitutional Principles. My focus: literature attributing religious AI risks to specific causes, and black-box methods for surfacing bias in models.",
    "links": {},
-   "title": "Religion × AI literature review"
+   "title": "Religion × AI literature review",
+   "kind": "research",
+   "status": "Ongoing",
+   "domain": "AI risk"
   },
   {
    "id": "kxm9hug",
-   "year": "",
-   "tags": [],
+   "year": 2026,
    "featured": false,
    "summary": "Applicant form, applicant status view and staff review dashboard for a peer-facilitated CBT program, with row-level security and an audit trail (synthetic data).",
    "links": {
@@ -324,112 +330,106 @@ window.SITE = {
     "TypeScript",
     "Supabase",
     "Netlify"
-   ]
+   ],
+   "kind": "product",
+   "status": "Live",
+   "domain": "Mental health · Operations"
   },
   {
    "id": "b5yruno",
-   "year": "",
-   "tags": [
-    "ml"
-   ],
+   "year": 2026,
    "featured": false,
    "summary": "Real-time facial analysis for health monitoring.",
    "links": {
     "code": "https://github.com/Habeeb-A/VillageMed-Symptom-Tracker"
    },
-   "title": "VillageMed Symptom Tracker"
+   "title": "VillageMed Symptom Tracker",
+   "kind": "other",
+   "status": "",
+   "domain": "Health · Computer vision"
   },
   {
    "id": "82ez9lq",
-   "year": "",
-   "tags": [
-    "neuro",
-    "ml"
-   ],
+   "year": 2026,
    "featured": false,
    "summary": "Final project from the TReND-CaMinA school in Computational Neuroscience & Machine Learning.",
    "links": {
     "code": "https://github.com/Habeeb-A/Classifying-neurons-into-brain-regions-"
    },
-   "title": "Classifying neurons into brain regions"
+   "title": "Classifying neurons into brain regions",
+   "kind": "research",
+   "status": "Complete",
+   "domain": "Computational neuroscience"
   },
   {
    "id": "tsam773",
    "title": "Smart Drive",
    "year": 2023,
-   "tags": [
-    "ml"
-   ],
    "featured": false,
    "summary": "An AI system that uses computer vision to spot potholes and tell drivers about road conditions. Built with team The Futurists for the 2023 Moonshots Mobility challenge (Moonshot Pirates).",
-   "links": {}
+   "links": {},
+   "kind": "other",
+   "status": "",
+   "domain": "Mobility · Computer vision"
   },
   {
    "id": "c3v0b6f",
    "year": 2023,
-   "tags": [],
    "featured": false,
    "summary": "A concept for training lay community members online, under certified professionals, to deliver therapy where psychologists are scarce. Submitted to the 2023 Solv[ED] Youth Innovation Challenge at MIT Solve.",
    "links": {
     "website": "https://solve.mit.edu/solutions/69055"
    },
    "title": "CELVEA: mental-health task-shifting platform",
-   "body": "Nigeria has roughly 350 psychiatrists for about 200 million people. CELVEA is a concept for training lay community members online, under certified professionals, to deliver therapy where psychologists are scarce.\n\nIt was submitted to the 2023 Solv[ED] Youth Innovation Challenge at MIT Solve, and grounded in community surveys and work with the Asido Foundation on mental-health stigma."
+   "body": "Nigeria has roughly 350 psychiatrists for about 200 million people. CELVEA is a concept for training lay community members online, under certified professionals, to deliver therapy where psychologists are scarce.\n\nIt was submitted to the 2023 Solv[ED] Youth Innovation Challenge at MIT Solve, and grounded in community surveys and work with the Asido Foundation on mental-health stigma.",
+   "kind": "other",
+   "status": "Concept",
+   "domain": "Mental health"
   },
   {
    "id": "cy327n9",
    "year": 2026,
-   "tags": [],
    "featured": false,
    "summary": "A concept note proposing a way to give early-career AI safety talent real proof-of-work experience on meaningful projects. Reviewed by experienced AI safety professionals.",
    "links": {},
-   "title": "Skills4Impacts"
-  },
-  {
-   "id": "1p8bk2p",
-   "year": "",
-   "tags": [],
-   "featured": false,
-   "summary": "Advocating for animal welfare in Nigerian veterinary curricula, with faculty advisor Dr. Buhari and institutional sponsor Prof. Kawu. Microgrant-funded.",
-   "links": {},
-   "title": "Nigeria Veterinary Curriculum Initiative"
-  },
-  {
-   "id": "68fkifj",
-   "year": "",
-   "tags": [],
-   "featured": false,
-   "summary": "Microgrant-funded animal welfare advocacy.",
-   "links": {},
-   "title": "Animal Advocacy Project"
+   "title": "Skills4Impacts",
+   "kind": "other",
+   "status": "Concept note",
+   "domain": "AI safety field-building"
   },
   {
    "id": "7mwxyou",
    "year": "",
-   "tags": [],
    "featured": false,
-   "summary": "Coming soon. A thinking tool that turns raw ideas into structured thoughts and schedules any tasks it detects.",
+   "summary": "A thinking tool that turns raw ideas into structured thoughts and schedules any tasks it detects.",
    "links": {},
-   "title": "Nous"
+   "title": "Nous",
+   "kind": "product",
+   "status": "Coming soon",
+   "domain": "Productivity"
   },
   {
    "id": "ztvj9xl",
    "year": "",
-   "tags": [],
    "featured": false,
-   "summary": "Coming soon. An AI-generated short film about nations racing to put data centers in a crowded low Earth orbit, and the fight for fair access.",
+   "summary": "An AI-generated short film about nations racing to put data centers in a crowded low Earth orbit, and the fight for fair access.",
    "links": {},
-   "title": "Last Orbit"
+   "title": "Last Orbit",
+   "kind": "other",
+   "status": "Coming soon",
+   "domain": "Short film"
   },
   {
    "id": "2f2vfl8",
    "year": "",
-   "tags": [],
    "featured": false,
    "summary": "Recognised in the ENAIS AI Safety Action Competition. [Needs a link and a one-line description.]",
    "links": {},
    "title": "Punctuation Paranoia",
-   "hidden": true
+   "hidden": true,
+   "kind": "research",
+   "status": "",
+   "domain": "AI safety"
   }
  ],
  "publications": [
@@ -544,10 +544,10 @@ window.SITE = {
    "title": "Co-founder; Research & Technical Lead",
    "org": "AI Safety Hub Nigeria",
    "place": "",
-   "start": "",
+   "start": "2025",
    "end": "now",
    "desc": "Leads research and technical programs for a 250+ member community; designing a 4-week fellowship where people with AI safety backgrounds make short videos on how AI risk affects the Global South; organising government–tech convenings on AI safety as national security.",
-   "url": ""
+   "url": "https://aisafetyhubng.github.io/ASH-Nigeria-Website"
   },
   {
    "id": "s5y8bef",
@@ -655,10 +655,10 @@ window.SITE = {
    "title": "TReND-CaMinA school in Machine Learning & Computational Neuroscience",
    "org": "",
    "place": "Kenya",
-   "start": "",
+   "start": "2026",
    "end": "",
    "desc": "Final project: classifying neurons into brain regions.",
-   "url": ""
+   "url": "https://trendinafrica.org/trend-camina/"
   },
   {
    "id": "j87mbi9",
@@ -879,6 +879,28 @@ window.SITE = {
    "end": "",
    "url": "",
    "desc": ""
+  },
+  {
+   "id": "9jypeb9",
+   "kind": "Community",
+   "title": "Animal welfare advocacy",
+   "org": "Nigeria Veterinary Curriculum Initiative",
+   "place": "",
+   "start": "",
+   "end": "",
+   "desc": "Advocating for animal welfare in Nigerian veterinary curricula, with faculty advisor Dr. Buhari and institutional sponsor Prof. Kawu. Microgrant-funded.",
+   "url": ""
+  },
+  {
+   "id": "yjovsw2",
+   "kind": "Community",
+   "title": "Animal welfare advocacy",
+   "org": "Animal Advocacy Project",
+   "place": "",
+   "start": "",
+   "end": "",
+   "desc": "Microgrant-funded animal welfare advocacy.",
+   "url": ""
   }
  ],
  "events": [

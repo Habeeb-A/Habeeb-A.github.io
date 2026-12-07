@@ -1,6 +1,8 @@
 # Personal website: notes for Claude
 
-Static personal site (no build step) for a researcher in ML, robotics and computational neuroscience.
+Static personal site (no build step) for an AI safety & evaluations researcher, mechatronics engineer and community builder.
+Home page sections in order: intro, News, Research, Projects, Community, Experience, Education, Writing, Talks & events, Outside work, Contact. A section with no visible entries is hidden automatically.
+Label projects honestly: only call something AI/ML work if it actually is.
 
 ## Where content lives
 - **`data/content.json` is the single source of truth.** All pages render from it.
@@ -10,9 +12,11 @@ Static personal site (no build step) for a researcher in ML, robotics and comput
 
 ## Schema reminders
 - Every list entry has a short unique `id` (random 7 chars) and an optional `hidden: true` (draft, not shown).
-- `projects[]`: `title, year, tags[] (ml|robo|neuro; first = thumbnail style), featured, summary, links{code,demo,paper,pdf,arxiv,video,slides,website,…}, image, role, collaborators, stack[], body (markdown-lite → gets its own project page), github, stars`.
+- `profile`: `name, role, tagline (small line above the name), headline (one-sentence lede), about (bio, markdown), location, facts[{label,value}], highlights[{label: big figure, value: caption}], photo, cv, …`.
+- `research[]`: research interests `{title, blurb}` (shown as a grid in Research).
+- `projects[]`: `title, year, kind (product → Projects | research → Research | other → "Other projects & concepts"), status (Live|Shipped|In build|Ongoing|Complete|Coming soon|Concept|Concept note|Archived|""), domain (plain-words area, e.g. "Mobility"), featured, summary, links{code,demo,paper,pdf,arxiv,video,slides,website,…}, image, role, collaborators, stack[], body (markdown-lite → gets its own project page), github, stars`.
 - `publications[]`: `title, authors (comma-separated), venue, year, type (Conference|Journal|Workshop|Preprint|Thesis|Book chapter|Poster|Abstract), status (""|Under review|Accepted|To appear|In preparation), selected, links{}, abstract, bibtex`.
-- `journey[]`: `kind (Research|Community|Education|Work|Teaching|Program|Award), title, org, place, start (YYYY or YYYY-MM), end (YYYY[-MM] | "now" | "" for single date), desc, url`, plus for degrees `grade, thesis, advisors`.
+- `journey[]`: `kind (Research|Community|Education|Work|Teaching|Program|Award), title, org, place, start (YYYY or YYYY-MM), end (YYYY[-MM] | "now" | "" for single date), desc, url`, plus for degrees `grade, thesis, advisors`. Community → Community section; Research/Work/Teaching → Experience timeline; Education/Program/Award → Education.
 - `news[]`: `date (YYYY-MM), text (one or two sentences; **bold** and [links](url) allowed), url`. Good home for dated facts from notes (acceptances, new roles, talks).
 - `events[]`: `date (YYYY-MM), title, role (Hosted|Organised|Workshop|Talk|Lecture|Panel|Poster|Participant|Mentor|Judge|Attended), org, place, url, desc`.
 - `writing[]`: `title, date, venue, url, blurb`. `now[]`: `role, org, period, desc, url`. `profile.personal`: optional short "Outside work" note (markdown). `profile.skills`: `[{label, value}]`, shown on the printable CV. `links[]`: `label, url, icon (github|scholar|linkedin|orcid|x|researchgate|medium|youtube|mail|link)`.

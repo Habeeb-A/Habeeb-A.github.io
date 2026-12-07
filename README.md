@@ -6,7 +6,7 @@ A fast static site with no build step and no dependencies, plus a local editor c
 
 **Double-click `Studio.cmd`** (or run `python tools/studio.py`). The editor opens in your browser at http://127.0.0.1:5180/admin/.
 
-- Every section has forms: Profile, links, current roles, news, research areas, projects, publications, writing, education & experience, and talks/workshops/events.
+- Every section has forms: Profile, links, current roles, news, research interests, projects (product, research or other), publications, writing, education & experience, and talks/workshops/events.
 - Changes **save automatically**. Click **Preview** to see the site update as you type.
 - **Shortcuts:**
   - *Import from GitHub*: paste a repo link, or your username to pick from all your repos.
@@ -36,10 +36,8 @@ Netlify, Vercel and Cloudflare Pages also work with no build settings. Move the 
 | `data/content.json` | **All your content.** The Studio edits this. |
 | `data/content.js` | Generated from content.json. Don't edit it. |
 | `index.html`, `project.html`, `cv.html`, `404.html` | Home page, project case-study page, printable CV, not-found page |
-| `css/styles.css` | Design system: dark and light themes, editorial grid, typography (Newsreader, Geist, Geist Mono) |
-| `js/neural.js` | Hero: a live leaky integrate-and-fire spiking network you can stimulate with the cursor |
-| `js/viz.js` | Research figures (optimizer on a loss surface, robot-arm inverse kinematics, spike raster) and generated project thumbnails |
-| `js/core.js`, `js/main.js` | Shared helpers, and rendering for the home page |
+| `css/styles.css` | Design system: warm light theme (default) and dark theme, typography (Newsreader, Geist, Geist Mono) |
+| `js/core.js`, `js/main.js` | Shared helpers, and rendering for the home page (News, Research, Projects, Community, Experience, Education, Writing, Talks, Contact) |
 | `admin/` | The Studio editor UI |
 | `tools/studio.py` | The Studio server (Python standard library only). `--build` regenerates content.js without starting the editor. |
 | `assets/uploads/` | Files uploaded through the Studio |

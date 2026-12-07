@@ -17,12 +17,6 @@ window.Core = (() => {
   const cvUrl = isReal(S.profile.cv) && S.meta.cvAvailable !== false ? S.profile.cv : "";
   const photoUrl = isReal(S.profile.photo) && S.meta.photoAvailable !== false ? S.profile.photo : "";
 
-  const TAGS = {
-    ml: { label: "Machine learning", short: "ML" },
-    robo: { label: "Robotics", short: "Robotics" },
-    neuro: { label: "Computational neuroscience", short: "Neuroscience" },
-  };
-
   /* dates: "2025", "2025-03", "2025-03-14" */
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const dateKey = (s) => {
@@ -112,7 +106,7 @@ window.Core = (() => {
     document.documentElement.setAttribute("data-theme", t);
     try { localStorage.setItem("theme", t); } catch { /* private mode */ }
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.content = t === "dark" ? "#0b0c0e" : "#f3f1ec";
+    if (m) m.content = t === "dark" ? "#131310" : "#f6f3ec";
     document.dispatchEvent(new Event("themechange"));
   };
   const toggleTheme = () => setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
@@ -136,5 +130,5 @@ window.Core = (() => {
     document.body.appendChild(d);
   };
 
-  return { S, cvUrl, photoUrl, esc, isReal, safeUrl, ext, visible, slugify, projectSlug, TAGS, dateKey, fmtMonth, period, byDateDesc, inline, md, paragraphs, markAuthors, ICON, LINK_LABEL, linkList, setTheme, toggleTheme, toast, copy, draftBadge };
+  return { S, cvUrl, photoUrl, esc, isReal, safeUrl, ext, visible, slugify, projectSlug, dateKey, fmtMonth, period, byDateDesc, inline, md, paragraphs, markAuthors, ICON, LINK_LABEL, linkList, setTheme, toggleTheme, toast, copy, draftBadge };
 })();

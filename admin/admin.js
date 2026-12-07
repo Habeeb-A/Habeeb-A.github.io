@@ -38,8 +38,9 @@
   function toast(msg, ms = 2200) { toastEl.textContent = msg; toastEl.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.classList.remove("show"), ms); }
 
   /* ------------------------------------------------------------------ schema */
-  const TAGS = [{ v: "ml", l: "Machine learning" }, { v: "robo", l: "Robotics" }, { v: "neuro", l: "Comp. neuroscience" }];
-  const TAG_L = Object.fromEntries(TAGS.map((t) => [t.v, t.l]));
+  const KINDS = [{ v: "product", l: "Product or tool (Projects section)" }, { v: "research", l: "Research project or benchmark (Research section)" }, { v: "other", l: "Other project or concept (smaller list)" }];
+  const KIND_L = { product: "Product", research: "Research", other: "Other" };
+  const PSTATUS = [{ v: "", l: "No label" }, "Live", "Shipped", "In build", "Ongoing", "Complete", "Coming soon", "Concept", "Concept note", "Archived"];
   const LINK_KEYS = ["code", "demo", "paper", "pdf", "arxiv", "video", "slides", "poster", "website", "project", "data"];
   const ICONS = [["github", "GitHub"], ["scholar", "Google Scholar"], ["linkedin", "LinkedIn"], ["orcid", "ORCID"], ["x", "X / Twitter"], ["researchgate", "ResearchGate"], ["medium", "Medium / blog"], ["youtube", "YouTube"], ["mail", "Email"], ["link", "Other link"]];
   const hidden = { k: "hidden", type: "check", label: "Hide from the website (keep as a draft)" };
@@ -55,11 +56,12 @@
         { k: "initials", label: "Initials", type: "text", half: true },
         { k: "authorName", label: "Name on papers", type: "text", half: true, help: "e.g. “H. Abdulfatah”. Used to highlight you in author lists." },
         { k: "role", label: "One-line description", type: "text", help: "Shown in the browser tab, search results and link previews." },
-        { k: "headline", label: "Headline", type: "textarea", rows: 3, help: "The large sentence on the home page. Put **double asterisks** around words to emphasise them." },
-        { k: "status", label: "Current status", type: "text", help: "The small line above your name, e.g. “Currently working on …”." },
-        { k: "about", label: "About you", type: "markdown", rows: 10, help: "Leave a blank line between paragraphs. The first paragraph is shown larger." },
+        { k: "tagline", label: "Tagline", type: "text", help: "The small line above your name, e.g. “AI safety & evaluations · Mechatronics · Community building”." },
+        { k: "headline", label: "Headline", type: "textarea", rows: 3, help: "The larger sentence under your name. Also used as the description in search results and link previews." },
+        { k: "about", label: "Bio", type: "markdown", rows: 10, help: "Shown under the headline. Leave a blank line between paragraphs; two or three short paragraphs read best." },
+        { k: "highlights", label: "Highlights", type: "pairs", help: "Up to four “at a glance” figures under your intro. Label = the big text (e.g. “250+”), value = what it means (e.g. “members in AI Safety Hub Nigeria”)." },
         { k: "personal", label: "Outside work (optional)", type: "markdown", rows: 4, help: "A short, personal note: hobbies, what you read, where to find you for coffee. Gets its own small section; leave empty to hide it." },
-        { k: "facts", label: "Quick facts", type: "pairs", help: "Short label + value pairs shown next to your bio." },
+        { k: "facts", label: "Quick facts", type: "pairs", help: "Short label + value pairs shown under “Currently”, e.g. Studying, Languages." },
         { k: "skills", label: "Skills", type: "pairs", help: "Area + skills, e.g. “Programming” → “Python, TypeScript”. Shown on the printable CV." },
         { sep: "Contact & location" },
         { k: "email", label: "Public email", type: "email", half: true },
@@ -67,7 +69,7 @@
         { k: "location", label: "Location", type: "text", half: true },
         { k: "timezone", label: "Time zone", type: "select", half: true, options: [{ v: "", l: "Don't show local time" }, ...TZ.map((z) => ({ v: z, l: z.replace(/_/g, " ") }))], help: "Shows your local time on the site." },
         { sep: "Files" },
-        { k: "photo", label: "Portrait photo", type: "image", help: "A square or portrait photo works best." },
+        { k: "photo", label: "Portrait photo", type: "image", help: "Shown beside your intro. A portrait-shaped photo (4:5) works best." },
         { k: "cv", label: "CV (PDF)", type: "file", accept: ".pdf,application/pdf" },
         { k: "cvUpdated", label: "CV last updated", type: "text", half: true, placeholder: "e.g. March 2027" },
       ],
@@ -99,7 +101,7 @@
     },
     news: {
       label: "News", path: "news", group: "You", noun: "update",
-      desc: "Short dated updates: a paper accepted, a new role, a talk coming up. Newest first on the site; the six latest show, the rest fold away.",
+      desc: "Short dated updates: a paper accepted, a new role, a talk coming up. Newest first on the site; the five latest show, the rest fold away.",
       title: (e) => (e.text || "Untitled update").replace(/\*\*|\[|\]\([^)]*\)/g, "").slice(0, 80), sub: (e) => e.date,
       defaults: () => ({ date: new Date().toISOString().slice(0, 7), text: "", url: "" }),
       fields: [
@@ -110,32 +112,33 @@
       ],
     },
     research: {
-      label: "Research areas", path: "research", group: "Work", noun: "area",
-      desc: "The fields you work in. Each gets a live visual on the site (machine learning, robotics, neuroscience).",
-      title: (e) => e.title || "Untitled area", sub: (e) => TAG_L[e.key] || "",
-      defaults: () => ({ key: "ml", title: "", blurb: "", keywords: [] }),
+      label: "Research interests", path: "research", group: "Work", noun: "interest",
+      desc: "The questions you work on, shown at the top of the Research section. Six or fewer reads best.",
+      title: (e) => e.title || "Untitled interest", sub: (e) => (e.blurb || "").slice(0, 60),
+      defaults: () => ({ title: "", blurb: "" }),
       fields: [
-        { k: "title", label: "Title", type: "text", req: true, half: true },
-        { k: "key", label: "Visual", type: "select", half: true, options: TAGS },
-        { k: "blurb", label: "Description", type: "textarea", rows: 3 },
-        { k: "keywords", label: "Keywords", type: "list", help: "Type and press Enter." },
+        { k: "title", label: "Title", type: "text", req: true },
+        { k: "blurb", label: "One-line description", type: "textarea", rows: 2 },
+        hidden,
       ],
     },
     projects: {
       label: "Projects", path: "projects", group: "Work", noun: "project",
-      desc: "Everything you've built. Featured projects get a large showcase; the rest go in the archive table. Drag to set the order.",
-      title: (e) => e.title || "Untitled project", sub: (e) => [e.year, (e.tags || []).map((t) => TAG_L[t]).join(", ")].filter(Boolean).join(" · "),
-      badges: (e) => [e.featured && ["Featured", "star"]],
-      defaults: () => ({ title: "", year: new Date().getFullYear(), tags: [], featured: false, summary: "", links: {} }),
+      desc: "Everything you've built or researched. The type decides where it appears: products in Projects, research work in Research, the rest in a smaller list. Drag to set the order.",
+      title: (e) => e.title || "Untitled project", sub: (e) => [KIND_L[e.kind] || "Other", e.domain, e.year].filter(Boolean).join(" · "),
+      badges: (e) => [e.status && [e.status], e.featured && ["Featured", "star"]],
+      defaults: () => ({ title: "", year: new Date().getFullYear(), kind: "product", status: "", domain: "", featured: false, summary: "", links: {} }),
       importers: ["github"],
       fields: [
         { k: "title", label: "Title", type: "text", req: true },
         { k: "year", label: "Year", type: "number", half: true },
-        { k: "featured", label: "Feature on the home page", type: "check", half: true },
-        { k: "tags", label: "Fields", type: "tags", options: TAGS, help: "The first one decides the thumbnail style and colour." },
+        { k: "featured", label: "Feature it (larger card, listed first)", type: "check", half: true },
+        { k: "kind", label: "Type", type: "select", half: true, options: KINDS },
+        { k: "status", label: "Status", type: "select", half: true, options: PSTATUS },
+        { k: "domain", label: "Area", type: "text", help: "A short label shown on the card, e.g. “Mobility”, “Education”, “AI evaluations”." },
         { k: "summary", label: "Short summary", type: "textarea", rows: 3, help: "One or two sentences." },
         { k: "links", label: "Links", type: "links" },
-        { k: "image", label: "Cover image (optional)", type: "image", help: "Without one, a generated illustration is used." },
+        { k: "image", label: "Image (optional)", type: "image", help: "A screenshot or photo shown at the top of the card. Leave empty for a text-only card." },
         { sep: "Case study (optional, gives the project its own page)" },
         { k: "role", label: "Your role", type: "text", half: true },
         { k: "collaborators", label: "Collaborators", type: "text", half: true },
@@ -259,7 +262,7 @@
 
   /* ------------------------------------------------------------------ preview */
   const preview = $("#preview"), frame = $("#preview-frame"), pbtn = $("#preview-btn");
-  function anchorFor(v) { return { profile: "top", links: "contact", now: "about", journey: "journey", events: "events" }[v] || v; }
+  function anchorFor(v) { return { profile: "top", links: "contact", now: "top", journey: "experience", events: "talks" }[v] || v; }
   function togglePreview(force) {
     const show = force ?? preview.hidden;
     preview.hidden = !show;

@@ -161,17 +161,6 @@ def humanize(name):
     return s[:1].upper() + s[1:]
 
 
-def guess_tags(text):
-    t = text.lower()
-    tags = []
-    if re.search(r"neuro|brain|spik|eeg|ecog|cortex|synap|hippocamp|neural.?cod|connectom|fmri|calcium.?imag", t):
-        tags.append("neuro")
-    if re.search(r"robot|\bros\b|ros2|manipulat|locomot|drone|uav|slam|gripper|quadruped|humanoid|kinematic|mujoco|pybullet|isaac", t):
-        tags.append("robo")
-    if re.search(r"learn|\bml\b|\bai\b|neural|deep|transformer|llm|vision|\brl\b|reinforce|diffusion|classif|nlp|torch|tensorflow|jax|model", t) or not tags:
-        tags.append("ml")
-    return tags
-
 
 def repo_to_project(r):
     topics = r.get("topics") or []
@@ -183,7 +172,8 @@ def repo_to_project(r):
     return {
         "title": humanize(r.get("name", "")),
         "year": int((r.get("created_at") or "0000")[:4]) or None,
-        "tags": guess_tags(text),
+        "kind": "product",
+        "status": "Live" if r.get("homepage") else "",
         "summary": r.get("description") or "",
         "stack": stack,
         "links": links,

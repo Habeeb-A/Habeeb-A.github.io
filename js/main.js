@@ -1,67 +1,82 @@
-/* Home page: renders data/content.js into the page. Sections with no entries are left out. */
+/* Home page: renders data/content.js into the page. Sections with nothing to show are left out. */
 (() => {
   const C = window.Core, S = C.S, P = S.profile;
-  const { esc, isReal, safeUrl, ext, visible, ICON, TAGS } = C;
+  const { esc, isReal, safeUrl, ext, visible, ICON } = C;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const studio = /[?&]studio=1/.test(location.search);
-  const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
   const pageFor = (p) => (p.body && p.body.trim() ? `project.html?p=${encodeURIComponent(C.projectSlug(p))}` : "");
-  const firstLink = (links = {}) => ["demo", "website", "code", "paper", "pdf", "arxiv", "video"].map((k) => links[k]).find(isReal) || "";
+  const firstLink = (links = {}) => ["website", "demo", "paper", "pdf", "arxiv", "code", "video"].map((k) => links[k]).find(isReal) || "";
+  const ongoing = (e) => /^(now|present|current|ongoing)$/i.test(e || "");
+  const jKey = (j) => (ongoing(j.end) ? 99999999 : C.dateKey(j.end || j.start));
+  const byJourney = (a, b) => jKey(b) - jKey(a) || C.dateKey(b.start) - C.dateKey(a.start);
+  const STATUS = {
+    Live: "ok", Shipped: "ok", Complete: "ok", Accepted: "ok", Published: "ok", "To appear": "ok",
+    "In build": "warn", Ongoing: "warn", "Under review": "warn", "In preparation": "warn",
+  };
+  const pill = (s) => (s ? `<span class="pill ${STATUS[s] || "mute"}">${esc(s)}</span>` : "");
+  const links = (l) => C.linkList(l, "lnk");
+  const title = (text, href, page) => (isReal(href) ? `<a href="${esc(safeUrl(href))}"${page ? "" : ext(href)}>${esc(text)}</a>` : esc(text));
+  const projects = visible(S.projects);
+  const profiles = visible(S.links);
 
-  function section(id, body, count = "", extraHead = "") {
+  function section(id, body) {
     const el = document.getElementById(id);
-    if (!body) { el.innerHTML = ""; return; }
-    el.innerHTML = `<div class="wrap"><div class="sec-grid">
-      <header class="sec-head"><h2>${esc(el.dataset.label)}</h2>${count ? `<span class="count mono">${count}</span>` : ""}${extraHead}</header>
-      <div class="sec-body">${body}</div></div></div>`;
+    if (!el) return;
+    if (!body) { el.hidden = true; el.innerHTML = ""; return; }
+    el.hidden = false;
+    const sub = el.dataset.sub || "";
+    el.innerHTML = `<div class="wrap"><header class="sh rv"><span class="sh-n" aria-hidden="true"></span><h2>${esc(el.dataset.label)}</h2>${sub ? `<p>${esc(sub)}</p>` : ""}</header>${body}</div>`;
   }
+  const subhead = (t) => `<h3 class="sub">${esc(t)}</h3>`;
 
   /* ------------------------------------------------------------ basics */
   $$("[data-name]").forEach((el) => (el.textContent = P.name || ""));
   $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
   if (S.meta.updated) {
     const d = new Date(S.meta.updated + "T12:00:00");
-    $$("[data-updated]").forEach((el) => (el.textContent = "Updated " + d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })));
+    $$("[data-updated]").forEach((el) => (el.textContent = "Last updated " + d.toLocaleDateString("en-GB", { month: "long", year: "numeric" })));
   }
+  $("#nav-cv").href = C.cvUrl || "cv.html";
+  if (C.cvUrl) $("#nav-cv").target = "_blank";
 
-  /* ------------------------------------------------------------ hero */
-  const status = $("[data-status]");
-  P.status ? (status.textContent = P.status) : status.remove();
-  $("[data-headline]").innerHTML = C.inline(P.headline || "");
-  const projects = visible(S.projects);
-  const links = visible(S.links);
-  const heroLinks = [];
-  heroLinks.push(`<li><a class="down" href="#${projects.length ? "projects" : "research"}">Selected work ${ICON.down}</a></li>`);
-  if (C.cvUrl) heroLinks.push(`<li><a href="${esc(C.cvUrl)}" target="_blank" rel="noopener">CV ${ICON.arrow}</a></li>`);
-  if (P.email) heroLinks.push(`<li><a href="mailto:${esc(P.email)}">Email ${ICON.arrow}</a></li>`);
-  const top3 = links.slice(0, 3);
-  if (top3.length) heroLinks.push(`<li class="sep" aria-hidden="true"></li>` + top3.map((l) => `<li><a class="muted" href="${esc(safeUrl(l.url))}"${ext(l.url)}>${esc(l.label)}</a></li>`).join(""));
-  $("[data-hero-links]").innerHTML = heroLinks.join("");
-
-  /* ------------------------------------------------------------ about */
+  /* ------------------------------------------------------------ intro */
   {
-    const paras = C.paragraphs(P.about);
-    const facts = [...(P.facts || []).filter((f) => f.label && f.value)];
-    if (P.location) facts.unshift({ label: "Based in", value: P.location });
-    const tz = P.timezone;
-    if (tz) facts.splice(1, 0, { label: "Local time", value: "", clock: true });
+    const tag = $("[data-tagline]");
+    P.tagline ? (tag.textContent = P.tagline) : tag.remove();
+    $("[data-headline]").innerHTML = C.inline(P.headline || "");
+    $("[data-bio]").innerHTML = C.paragraphs(P.about).map((p) => `<p>${C.inline(p)}</p>`).join("");
+
+    const btns = [];
+    if (P.email) btns.push(`<a class="btn primary" href="mailto:${esc(P.email)}">${ICON.mail}Email me</a>`);
+    profiles.slice(0, 3).forEach((l) => btns.push(`<a class="btn" href="${esc(safeUrl(l.url))}"${ext(l.url)}>${ICON[l.icon] || ICON.link}${esc(l.label)}</a>`));
+    btns.push(`<a class="btn" href="${esc(C.cvUrl || "cv.html")}"${C.cvUrl ? ' target="_blank" rel="noopener"' : ""}>${ICON.doc}CV</a>`);
+    $("[data-intro-links]").innerHTML = btns.join("");
+
     const now = visible(S.now);
-    const portrait = C.photoUrl ? `<div class="portrait"><img src="${esc(safeUrl(C.photoUrl))}" alt="Portrait of ${esc(P.name)}" loading="lazy"></div>` : "";
-    const body = (paras.length ? `<p class="about-lede rv">${C.inline(paras[0])}</p>
-      <div class="about-cols rv"><div class="prose">${paras.slice(1).map((p) => `<p>${C.inline(p)}</p>`).join("")}</div>
-      ${facts.length ? `<dl class="facts">${facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd${f.clock ? " data-clock" : ""}>${esc(f.value)}</dd></div>`).join("")}</dl>` : ""}</div>` : "")
-      + (now.length ? `<div class="now rv"><h3 class="sub">Currently</h3><div class="now-list">${now.map((n) => {
-        const what = `${esc(n.role)}${n.org ? ` <span>· ${esc(n.org)}</span>` : ""}`;
-        return `<div class="now-item"><span class="when mono">${esc(n.period || "")}</span><span class="what">${isReal(n.url) ? `<a class="u" href="${esc(safeUrl(n.url))}"${ext(n.url)}>${what}</a>` : what}</span><span class="desc">${esc(n.desc || "")}</span></div>`;
-      }).join("")}</div></div>` : "");
-    section("about", body.trim() ? body : "", "", portrait);
-    if (tz) {
+    const facts = [];
+    if (P.location) facts.push({ label: "Based in", value: P.location });
+    if (P.timezone) facts.push({ label: "Local time", value: "", clock: true });
+    facts.push(...(P.facts || []).filter((f) => f.label && f.value));
+    const side = [
+      C.photoUrl ? `<div class="portrait"><img src="${esc(safeUrl(C.photoUrl))}" alt="Portrait of ${esc(P.name)}"></div>` : "",
+      now.length ? `<div class="side-card"><h2><i class="live" aria-hidden="true"></i>Currently</h2><ul class="cur">${now.map((n) => {
+        const inner = `<b>${esc(n.role)}</b>${n.org ? `<span>${esc(n.org)}</span>` : ""}`;
+        return `<li>${isReal(n.url) ? `<a href="${esc(safeUrl(n.url))}"${ext(n.url)}>${inner}</a>` : inner}</li>`;
+      }).join("")}</ul></div>` : "",
+      facts.length ? `<dl class="side-facts">${facts.map((f) => `<div><dt>${esc(f.label)}</dt><dd${f.clock ? " data-clock" : ""}>${esc(f.value)}</dd></div>`).join("")}</dl>` : "",
+    ].join("");
+    side.trim() ? ($("[data-side]").innerHTML = side) : $("[data-side]").remove();
+
+    const hl = (P.highlights || []).filter((h) => h.label && h.value);
+    hl.length ? ($("[data-highlights]").innerHTML = hl.map((h) => `<div><dt>${esc(h.label)}</dt><dd>${esc(h.value)}</dd></div>`).join("")) : $("[data-highlights]").remove();
+
+    if (P.timezone) {
       const tick = () => {
         try {
-          const t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz, timeZoneName: "short" }).format(new Date());
+          const t = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: P.timezone, timeZoneName: "short" }).format(new Date());
           $$("[data-clock]").forEach((el) => (el.textContent = t));
-        } catch { /* invalid tz */ }
+        } catch { /* invalid time zone */ }
       };
       tick(); setInterval(tick, 30000);
     }
@@ -69,240 +84,238 @@
 
   /* ------------------------------------------------------------ news */
   {
-    const items = visible(S.news).filter((n) => n.text).sort(C.byDateDesc("date"));
-    const LIMIT = 6;
-    const rows = items.map((n, i) => `<li class="news-item${i >= LIMIT ? " extra" : ""}"${i >= LIMIT ? " hidden" : ""}>
-        <span class="d mono">${C.fmtMonth(n.date)}</span>
-        <p>${C.inline(n.text)}${isReal(n.url) ? ` <a class="u more" href="${esc(safeUrl(n.url))}"${ext(n.url)}>More ↗</a>` : ""}</p></li>`).join("");
-    const body = items.length ? `<ol class="news rv">${rows}</ol>${items.length > LIMIT ? `<button class="lnk ev-more" type="button" data-news-more>Older news (${items.length - LIMIT})</button>` : ""}` : "";
-    section("news", body, items.length ? `Latest ${C.fmtMonth(items[0].date)}` : "");
-    $("[data-news-more]")?.addEventListener("click", (e) => { $$("#news .extra").forEach((r) => (r.hidden = false)); e.currentTarget.remove(); });
+    // an item with only a year sorts to the top of that year
+    const nk = (n) => C.dateKey(n.date) + (/^\d{4}$/.test(String(n.date || "").trim()) ? 13 : 0);
+    const items = visible(S.news).filter((n) => n.text).sort((a, b) => nk(b) - nk(a));
+    const LIMIT = 5;
+    const body = items.length ? `<ol class="news rv">${items.map((n, i) => `<li${i >= LIMIT ? " hidden data-extra" : ""}>
+        <time>${C.fmtMonth(n.date)}</time>
+        <p>${C.inline(n.text)}${isReal(n.url) ? ` <a class="u" href="${esc(safeUrl(n.url))}"${ext(n.url)}>Read more</a>` : ""}</p></li>`).join("")}</ol>
+      ${items.length > LIMIT ? `<button class="more-btn" type="button" data-more="news">Show ${items.length - LIMIT} older</button>` : ""}` : "";
+    section("news", body);
   }
 
   /* ------------------------------------------------------------ research */
   {
-    const items = visible(S.research);
-    const CAP = {
-      ml: "Momentum gradient descent on a non-convex loss surface; three runs from random starts.",
-      robo: "A two-link arm solving inverse kinematics in closed form. Hover to give it a target.",
-      neuro: "Spike raster of 22 simulated units locked to a ~1 Hz rhythm, with the population rate below.",
-    };
-    const body = items.map((r, i) => `
-      <article class="field rv" style="--c: var(--${esc(r.key)})">
+    const interests = visible(S.research);
+    const pubs = visible(S.publications).sort((a, b) => (+b.year || 0) - (+a.year || 0) || (b.selected ? 1 : 0) - (a.selected ? 1 : 0));
+    const work = projects.filter((p) => p.kind === "research");
+    let body = "";
+    if (interests.length) body += `${subhead("Interests")}<ul class="interests rv">${interests.map((r, i) => `<li><span>${String(i + 1).padStart(2, "0")}</span><h3>${esc(r.title)}</h3>${r.blurb ? `<p>${esc(r.blurb)}</p>` : ""}</li>`).join("")}</ul>`;
+    if (pubs.length) body += `${subhead(pubs.length === 1 ? "Paper" : "Papers")}<div class="rv">${pubs.map((p) => {
+      const main = ["paper", "pdf", "arxiv", "project"].map((k) => p.links?.[k]).find(isReal);
+      return `<article class="pub">
+        <span class="yr">${esc(p.year || "")}</span>
         <div>
-          <span class="field-num">${String(i + 1).padStart(2, "0")}</span>
-          <h3>${esc(r.title)}</h3>
-          <p>${esc(r.blurb)}</p>
-          ${(r.keywords || []).length ? `<p class="kw">${r.keywords.map(esc).join(" / ")}</p>` : ""}
+          <div class="pub-top">${pill(p.status)}${p.type ? `<span class="tag">${esc(p.type)}</span>` : ""}</div>
+          <h3>${title(p.title, main)}</h3>
+          <p class="authors">${C.markAuthors(p.authors)}</p>
+          ${p.venue ? `<p class="venue">${esc(p.venue)}</p>` : ""}
+          <div class="acts">${links(p.links)}${p.abstract ? `<button type="button" data-toggle="abs" aria-expanded="false">Abstract</button>` : ""}${p.bibtex ? `<button type="button" data-toggle="bib" aria-expanded="false">BibTeX</button>` : ""}</div>
+          ${p.abstract ? `<div class="abs" data-abs hidden>${esc(p.abstract)}</div>` : ""}
+          ${p.bibtex ? `<pre data-bib hidden>${esc(p.bibtex)}</pre>` : ""}
         </div>
-        <figure>
-          <div class="fig-frame"><canvas data-viz="${esc(r.key)}" role="img" aria-label="${esc(CAP[r.key] || r.title)}"></canvas></div>
-          <figcaption><b>Fig. 2${"abcdefgh"[i] || ""}</b>${esc(CAP[r.key] || "")}</figcaption>
-        </figure>
-      </article>`).join("");
-    section("research", body, items.length ? plural(items.length, "field") : "");
-    $$("[data-viz]").forEach((c) => TAGS[c.dataset.viz] && window.Viz.mount(c, c.dataset.viz));
+      </article>`;
+    }).join("")}</div>`;
+    if (work.length) body += `${subhead("Research projects & benchmarks")}<div class="grid-2 rv">${work.map((p) => {
+      const page = pageFor(p), href = page || firstLink(p.links);
+      return `<article class="card">
+        <div class="card-top"><span class="tag">${esc([p.domain, p.year].filter(Boolean).join(" · "))}</span>${pill(p.status)}</div>
+        <h3>${title(p.title, href, page)}</h3>
+        ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
+        <div class="acts">${page ? `<a class="go" href="${esc(page)}">Read more →</a>` : ""}${links(p.links)}</div>
+      </article>`;
+    }).join("")}</div>`;
+    section("research", body);
   }
 
   /* ------------------------------------------------------------ projects */
   {
-    let featured = projects.filter((p) => p.featured);
-    if (!featured.length) featured = projects.slice(0, Math.min(3, projects.length));
-    const rest = projects.filter((p) => !featured.includes(p));
-    const tagsOf = (p) => (p.tags || []).filter((t) => TAGS[t]);
-    const tagHtml = (p) => tagsOf(p).map((t) => `<span><i class="tagdot t-${t}"></i>${esc(TAGS[t].label)}</span>`).join("");
-    const work = featured.map((p) => {
+    const products = projects.filter((p) => p.kind === "product").sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    const other = projects.filter((p) => !p.kind || p.kind === "other");
+    const card = (p) => {
       const page = pageFor(p), href = page || firstLink(p.links);
-      const media = p.image ? `<img src="${esc(safeUrl(p.image))}" alt="" loading="lazy">` : window.Viz.thumb(p);
-      const mediaEl = href ? `<a class="work-media" href="${esc(safeUrl(href))}"${page ? "" : ext(href)} tabindex="-1" aria-hidden="true">${media}</a>` : `<div class="work-media">${media}</div>`;
-      return `<article class="work rv" data-tags="${esc(tagsOf(p).join(" "))}">
-        ${mediaEl}
-        <div class="work-text">
-          <div class="work-meta mono"><span>${esc(p.year || "")}</span>${tagHtml(p)}</div>
-          <h3>${href ? `<a href="${esc(safeUrl(href))}"${page ? "" : ext(href)}>${esc(p.title)}</a>` : esc(p.title)}</h3>
-          ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
-          <div class="lnk-row">${page ? `<a class="more" href="${esc(page)}">Read the case study →</a>` : ""}${C.linkList(p.links)}</div>
-        </div>
+      const img = p.image ? `<a class="card-img" href="${esc(safeUrl(href || "#"))}"${page ? "" : ext(href)} tabindex="-1" aria-hidden="true"><img src="${esc(safeUrl(p.image))}" alt="" loading="lazy"></a>` : "";
+      return `<article class="card${p.featured ? " feature" : ""}">
+        ${img}
+        <div class="card-top"><span class="tag">${esc([p.domain, p.year].filter(Boolean).join(" · "))}</span>${pill(p.status)}</div>
+        <h3>${title(p.title, href, page)}</h3>
+        ${p.summary ? `<p>${esc(p.summary)}</p>` : ""}
+        ${(p.stack || []).length ? `<p class="stack">${p.stack.map(esc).join(" · ")}</p>` : ""}
+        <div class="acts">${page ? `<a class="go" href="${esc(page)}">Read more →</a>` : ""}${links(p.links)}</div>
       </article>`;
-    }).join("");
-    const archive = rest.length ? `<div class="archive rv"><h3 class="sub">${featured.length ? "More projects" : "Projects"}</h3>
-      <div class="arch-row head"><span>Year</span><span>Project</span><span>Field</span><span>Links</span></div>
-      ${rest.map((p) => {
-        const page = pageFor(p);
-        return `<div class="arch-row" data-tags="${esc(tagsOf(p).join(" "))}">
-          <span class="yr mono">${esc(p.year || "")}</span>
-          <span class="ttl">${page ? `<a class="u" href="${esc(page)}">${esc(p.title)}</a>` : esc(p.title)}${p.summary ? `<small>${esc(p.summary)}</small>` : ""}</span>
-          <span class="fld">${tagsOf(p).map((t) => `<i class="tagdot t-${t}"></i>${esc(TAGS[t].short)}`).join("&ensp;")}</span>
-          <span class="lnk-row">${C.linkList(p.links)}</span>
-        </div>`;
-      }).join("")}</div>` : "";
-    const used = Object.keys(TAGS).filter((t) => projects.some((p) => tagsOf(p).includes(t)));
-    const filters = projects.length > 4 && used.length > 1
-      ? `<div class="filters" role="toolbar" aria-label="Filter projects" data-filter="projects"><button class="filter" type="button" data-v="all" aria-pressed="true">All<sup>${projects.length}</sup></button>${used.map((t) => `<button class="filter" type="button" data-v="${t}" aria-pressed="false">${esc(TAGS[t].label)}<sup>${projects.filter((p) => tagsOf(p).includes(t)).length}</sup></button>`).join("")}</div>`
-      : "";
-    section("projects", projects.length ? filters + work + archive : "", projects.length ? plural(projects.length, "project") : "");
-    $('[data-filter="projects"]')?.addEventListener("click", (e) => {
-      const b = e.target.closest(".filter"); if (!b) return;
-      $$('[data-filter="projects"] .filter').forEach((x) => x.setAttribute("aria-pressed", x === b));
-      $$("#projects [data-tags]").forEach((el) => el.classList.toggle("hide", b.dataset.v !== "all" && !el.dataset.tags.split(" ").includes(b.dataset.v)));
+    };
+    let body = products.length ? `<div class="grid-2 rv">${products.map(card).join("")}</div>` : "";
+    if (other.length) body += `${subhead("Other projects & concepts")}<div class="rows rv">${other.map((p) => {
+      const page = pageFor(p);
+      return `<div>
+        <span class="d">${esc(p.year || "")}</span>
+        <div><h4>${title(p.title, page, true)}</h4>${p.summary ? `<p>${esc(p.summary)}</p>` : ""}</div>
+        <div class="r">${pill(p.status)}${p.domain ? `<span class="tag">${esc(p.domain)}</span>` : ""}<div class="acts">${page ? `<a class="go" href="${esc(page)}">More →</a>` : ""}${links(p.links)}</div></div>
+      </div>`;
+    }).join("")}</div>`;
+    section("projects", body);
+  }
+
+  /* ------------------------------------------------------------ community */
+  {
+    const items = visible(S.journey).filter((j) => j.kind === "Community").sort(byJourney);
+    const body = items.length ? `<div class="grid-2 rv">${items.map((j) => {
+      const head = j.org || j.title, role = j.org ? j.title : "";
+      const past = j.end && !ongoing(j.end);
+      return `<article class="cc${past ? " past" : ""}">
+        <div class="when"><span>${esc(C.period(j.start, j.end))}</span>${ongoing(j.end) ? `<span class="pill ok">Active</span>` : ""}</div>
+        <h3>${title(head, j.url)}</h3>
+        ${role ? `<p class="cc-role">${esc(role)}</p>` : ""}
+        ${j.desc ? `<p>${esc(j.desc)}</p>` : ""}
+        ${isReal(j.url) ? `<div class="acts"><a class="lnk" href="${esc(safeUrl(j.url))}"${ext(j.url)}>Website</a></div>` : ""}
+      </article>`;
+    }).join("")}</div>` : "";
+    section("community", body);
+  }
+
+  /* ------------------------------------------------------------ experience */
+  {
+    const KINDS = [["Research", "Research"], ["Work", "Work"], ["Teaching", "Facilitation"]];
+    const label = Object.fromEntries(KINDS);
+    const items = visible(S.journey).filter((j) => label[j.kind]).sort(byJourney);
+    const present = KINDS.filter(([k]) => items.some((j) => j.kind === k));
+    const lens = present.length > 1 ? `<div class="lens rv" role="toolbar" aria-label="Filter experience"><button type="button" data-k="all" aria-pressed="true">All<sup>${items.length}</sup></button>${present.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(l)}<sup>${items.filter((j) => j.kind === k).length}</sup></button>`).join("")}</div>` : "";
+    const body = items.length ? `${lens}<ol class="tl rv">${items.map((j) => `
+      <li data-k="${esc(j.kind)}"${ongoing(j.end) ? ' class="now"' : ""}>
+        <span class="when">${esc(C.period(j.start, j.end))}</span>
+        <div>
+          <span class="k">${esc(label[j.kind])}</span>
+          <h3>${title(j.title, j.url)}</h3>
+          ${j.org || j.place ? `<p class="org">${esc([j.org, j.place].filter(Boolean).join(" · "))}</p>` : ""}
+          ${j.desc ? `<p>${esc(j.desc)}</p>` : ""}
+        </div>
+      </li>`).join("")}</ol>` : "";
+    section("experience", body);
+    $("#experience .lens")?.addEventListener("click", (e) => {
+      const b = e.target.closest("button"); if (!b) return;
+      $$("#experience .lens button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+      $$("#experience .tl li").forEach((li) => li.classList.toggle("hide", b.dataset.k !== "all" && li.dataset.k !== b.dataset.k));
     });
   }
 
-  /* ------------------------------------------------------------ publications */
+  /* ------------------------------------------------------------ education */
   {
-    const pubs = visible(S.publications);
-    const years = [...new Set(pubs.map((p) => +p.year || 0))].sort((a, b) => b - a);
-    const types = [...new Set(pubs.map((p) => p.type).filter(Boolean))];
-    const scholar = visible(S.links).find((l) => l.icon === "scholar");
-    const filters = types.length > 1 ? `<div class="filters" role="toolbar" aria-label="Filter publications" data-filter="pubs"><button class="filter" type="button" data-v="all" aria-pressed="true">All<sup>${pubs.length}</sup></button>${types.map((t) => `<button class="filter" type="button" data-v="${esc(t)}" aria-pressed="false">${esc(t)}<sup>${pubs.filter((p) => p.type === t).length}</sup></button>`).join("")}</div>` : "";
-    const body = years.map((y) => `<div class="pub-group rv"><span class="yr mono">${y || "—"}</span><div>${
-      pubs.filter((p) => (+p.year || 0) === y).sort((a, b) => (b.selected ? 1 : 0) - (a.selected ? 1 : 0)).map((p) => {
-        const main = ["pdf", "paper", "arxiv", "project"].map((k) => p.links?.[k]).find(isReal);
-        return `<article class="pub" data-type="${esc(p.type || "")}">
-          <h3>${main ? `<a href="${esc(safeUrl(main))}"${ext(main)}>${esc(p.title)}</a>` : esc(p.title)}${p.selected ? `<span class="star" title="Selected">★</span>` : ""}${p.status ? `<span class="pub-status mono">${esc(p.status)}</span>` : ""}</h3>
-          <div class="authors">${C.markAuthors(p.authors)}</div>
-          <div class="venue">${esc(p.venue || "")}${p.type ? `<span class="type">${esc(p.type)}</span>` : ""}</div>
-          <div class="lnk-row">${C.linkList(p.links)}${p.bibtex ? `<button class="lnk" type="button" data-bib>BibTeX</button>` : ""}</div>
-          ${p.bibtex ? `<div class="bib"><pre>${esc(p.bibtex)}</pre><button class="lnk" type="button" data-copy>Copy</button></div>` : ""}
-        </article>`;
-      }).join("")}</div></div>`).join("");
-    section("publications", pubs.length ? filters + body + (scholar ? `<p class="mono" style="margin-top:20px"><a class="u" href="${esc(safeUrl(scholar.url))}"${ext(scholar.url)}>Full list on Google Scholar ↗</a></p>` : "") : "", pubs.length ? plural(pubs.length, "paper") : "");
-    $("#publications")?.addEventListener("click", (e) => {
-      const b = e.target.closest("[data-bib]"); if (b) b.closest(".pub").querySelector(".bib").classList.toggle("open");
-      const c = e.target.closest("[data-copy]"); if (c) C.copy(c.closest(".bib").querySelector("pre").textContent, "BibTeX copied");
-      const f = e.target.closest('[data-filter="pubs"] .filter');
-      if (f) {
-        $$('[data-filter="pubs"] .filter').forEach((x) => x.setAttribute("aria-pressed", x === f));
-        $$("#publications .pub").forEach((el) => el.classList.toggle("hide", f.dataset.v !== "all" && el.dataset.type !== f.dataset.v));
-        $$("#publications .pub-group").forEach((g) => (g.style.display = $$(".pub:not(.hide)", g).length ? "" : "none"));
-      }
-    });
+    const J = visible(S.journey);
+    const degrees = J.filter((j) => j.kind === "Education").sort(byJourney);
+    const dated = (a, b) => (C.dateKey(a.start || a.end) ? 0 : 1) - (C.dateKey(b.start || b.end) ? 0 : 1) || byJourney(a, b);
+    const programs = J.filter((j) => j.kind === "Program").sort(dated);
+    const awards = J.filter((j) => j.kind === "Award").sort(dated);
+    const mini = (list) => `<ul class="mini">${list.map((j) => {
+      const sub = [j.org, j.desc].filter(Boolean).join(" · ");
+      return `<li><div><b>${title(j.title, j.url)}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div><span class="d">${esc(C.period(j.start, j.end))}</span></li>`;
+    }).join("")}</ul>`;
+    let body = degrees.map((j) => {
+      const extra = [j.grade && `<span><i>Result</i>${esc(j.grade)}</span>`, j.thesis && `<span><i>Thesis</i>${esc(j.thesis)}</span>`, j.advisors && `<span><i>Supervised by</i>${esc(j.advisors)}</span>`].filter(Boolean);
+      return `<article class="degree rv"><span class="d">${esc(C.period(j.start, j.end))}</span><div>
+        <h3>${title(j.title, j.url)}</h3><p class="org">${esc([j.org, j.place].filter(Boolean).join(", "))}</p>
+        ${extra.length ? `<div class="extra">${extra.join("")}</div>` : ""}${j.desc ? `<p>${esc(j.desc)}</p>` : ""}</div></article>`;
+    }).join("");
+    const cols = [programs.length && `<div>${subhead("Fellowships, programs & courses")}${mini(programs)}</div>`, awards.length && `<div>${subhead("Awards & funding")}${mini(awards)}</div>`].filter(Boolean);
+    if (cols.length) body += `<div class="edu-cols rv"${degrees.length ? ' style="margin-top:56px"' : ""}>${cols.join("")}</div>`;
+    section("education", body);
   }
 
   /* ------------------------------------------------------------ writing */
   {
     const items = visible(S.writing).sort(C.byDateDesc("date"));
-    const body = items.length ? `<div class="list">${items.map((w) => {
-      const inner = `<span class="d mono">${C.fmtMonth(w.date)}</span><div><h3>${esc(w.title)}</h3>${w.blurb ? `<p>${esc(w.blurb)}</p>` : ""}</div><span class="v mono">${esc(w.venue || "")}${isReal(w.url) ? " ↗" : ""}</span>`;
-      return isReal(w.url) ? `<a class="w-row rv" href="${esc(safeUrl(w.url))}"${ext(w.url)}>${inner}</a>` : `<div class="w-row rv">${inner}</div>`;
-    }).join("")}</div>` : "";
-    section("writing", body, items.length ? plural(items.length, "piece") : "");
+    section("writing", items.length ? `<div class="rows rv">${items.map((w) => `<div><span class="d">${C.fmtMonth(w.date)}</span><div><h4>${title(w.title, w.url)}</h4>${w.blurb ? `<p>${esc(w.blurb)}</p>` : ""}</div><div class="r"><span class="tag">${esc(w.venue || "")}</span></div></div>`).join("")}</div>` : "");
   }
 
-  /* ------------------------------------------------------------ experience */
-  {
-    const GROUPS = [["Research", "Research"], ["Community", "Community & leadership"], ["Work", "Work"], ["Education", "Education"], ["Teaching", "Teaching & facilitation"], ["Program", "Programs, schools & fellowships"], ["Award", "Awards & honours"]];
-    const extras = (j) => [
-      j.grade && `<span class="hl">${esc(j.grade)}</span>`,
-      j.thesis && `<span><i>Thesis</i> ${esc(j.thesis)}</span>`,
-      j.advisors && `<span><i>Supervised by</i> ${esc(j.advisors)}</span>`,
-    ].filter(Boolean);
-    const items = visible(S.journey);
-    const key = (j) => (/^(now|present|current|ongoing)$/i.test(j.end || "") ? 99999999 : C.dateKey(j.end || j.start));
-    const known = GROUPS.map((g) => g[0]);
-    const groups = [...GROUPS, ...[...new Set(items.map((j) => j.kind).filter((k) => k && !known.includes(k)))].map((k) => [k, k])];
-    const body = groups.map(([k, label]) => {
-      const list = items.filter((j) => (j.kind || "Program") === k).sort((a, b) => key(b) - key(a) || C.dateKey(b.start) - C.dateKey(a.start));
-      if (!list.length) return "";
-      return `<div class="cv-group rv"><h3 class="sub">${esc(label)}</h3>${list.map((j) => `
-        <div class="cv-row"><span class="when mono">${C.period(j.start, j.end) || esc(j.period || "")}</span>
-          <div><h3>${isReal(j.url) ? `<a href="${esc(safeUrl(j.url))}"${ext(j.url)}>${esc(j.title)} ↗</a>` : esc(j.title)}</h3>
-          <div class="org">${esc(j.org || "")}${j.place ? ` <span>· ${esc(j.place)}</span>` : ""}</div>
-          ${extras(j).length ? `<div class="cv-extra">${extras(j).join("")}</div>` : ""}
-          ${j.desc ? `<p>${esc(j.desc)}</p>` : ""}</div></div>`).join("")}</div>`;
-    }).join("");
-    section("journey", body, "");
-  }
-
-  /* ------------------------------------------------------------ events */
+  /* ------------------------------------------------------------ talks & events */
   {
     const items = visible(S.events).sort(C.byDateDesc("date"));
-    const n = (roles) => items.filter((e) => roles.includes(e.role)).length;
-    const parts0 = items.some((e) => !["Participant", "Attended"].includes(e.role));
-    const parts = [
-      [n(["Hosted", "Organised", "Organized"]), (k) => `hosted or organised <em>${plural(k, "event")}</em>`],
-      [n(["Workshop"]), (k) => `led <em>${plural(k, "workshop")}</em>`],
-      [n(["Lecture"]), (k) => `taught <em>${plural(k, "guest lecture")}</em>`],
-      [n(["Talk", "Speaker", "Panel"]), (k) => `given <em>${plural(k, "talk")}</em>`],
-      [n(["Poster"]), (k) => `presented <em>${plural(k, "paper")}</em>`],
-      [n(["Mentor", "Judge"]), (k) => `mentored or judged at <em>${plural(k, "event")}</em>`],
-      [n(["Participant", "Attended"]), (k) => `taken part in <em>${k} ${parts0 ? "more" : plural(k, "event").replace(/^\d+ /, "")}</em>`],
-    ].filter(([k]) => k > 0).map(([k, f]) => f(k));
-    const since = Math.min(...items.map((e) => Math.floor(C.dateKey(e.date) / 100)).filter(Boolean));
-    const sentence = parts.length ? `${Number.isFinite(since) ? `Since ${since}, I've ` : "I've "}${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0]}.` : "";
-    const cls = (r) => (["Hosted", "Organised", "Organized"].includes(r) ? "k-host" : ["Workshop", "Lecture"].includes(r) ? "k-teach" : ["Talk", "Speaker", "Panel", "Poster"].includes(r) ? "k-talk" : "");
-    const LIMIT = 10;
-    const rows = items.map((e, i) => {
-      const inner = `<span class="d mono">${C.fmtMonth(e.date)}</span><span class="t">${esc(e.title)}${e.desc ? `<small>${esc(e.desc)}</small>` : ""}</span><span class="r mono ${cls(e.role)}">${esc(e.role || "")}</span><span class="w">${esc([e.org, e.place].filter(Boolean).join(" · "))}</span>`;
-      const hiddenCls = i >= LIMIT ? " extra" : "";
-      return isReal(e.url) ? `<a class="ev-row${hiddenCls}" href="${esc(safeUrl(e.url))}"${ext(e.url)}${i >= LIMIT ? " hidden" : ""}>${inner}</a>` : `<div class="ev-row${hiddenCls}"${i >= LIMIT ? " hidden" : ""}>${inner}</div>`;
-    }).join("");
-    const body = items.length ? `${sentence ? `<p class="ev-summary rv">${sentence}</p>` : ""}<div class="list rv">${rows}</div>${items.length > LIMIT ? `<button class="lnk ev-more" type="button" data-more>Show all ${items.length}</button>` : ""}` : "";
-    section("events", body, items.length ? plural(items.length, "entry", "entries") : "");
-    $("[data-more]")?.addEventListener("click", (e) => { $$("#events .extra").forEach((r) => (r.hidden = false)); e.currentTarget.remove(); });
+    const lead = (r) => ["Talk", "Speaker", "Panel", "Poster", "Lecture", "Workshop", "Hosted", "Organised"].includes(r);
+    section("talks", items.length ? `<div class="rows rv">${items.map((e) => `<div>
+        <span class="d">${C.fmtMonth(e.date)}</span>
+        <div><h4>${title(e.title, e.url)}</h4>${e.desc ? `<p>${esc(e.desc)}</p>` : ""}</div>
+        <div class="r"><span class="role${lead(e.role) ? " talk" : ""}">${esc(e.role || "")}</span><span>${esc([e.org, e.place].filter(Boolean).join(" · "))}</span></div>
+      </div>`).join("")}</div>` : "");
   }
 
   /* ------------------------------------------------------------ outside work */
   {
     const paras = C.paragraphs(P.personal);
-    section("personal", paras.length ? `<div class="personal prose rv">${paras.map((p) => `<p>${C.inline(p)}</p>`).join("")}</div>` : "");
+    section("personal", paras.length ? `<div class="personal rv">${paras.map((p) => `<p>${C.inline(p)}</p>`).join("")}</div>` : "");
   }
 
   /* ------------------------------------------------------------ contact */
   {
-    const openTo = (P.facts || []).find((f) => /open to/i.test(f.label || ""));
-    const body = `${P.email ? `<a class="contact-mail" href="mailto:${esc(P.email)}">${esc(P.email)}</a>` : ""}
-      <p class="contact-note">Email is the best way to reach me.${openTo && openTo.value ? ` I'm open to ${esc(openTo.value.charAt(0).toLowerCase() + openTo.value.slice(1))}.` : ""}</p>
-      <div class="contact-actions">${P.email ? `<button type="button" data-copy-email>Copy address</button>` : ""}${C.cvUrl ? `<a href="${esc(C.cvUrl)}" target="_blank" rel="noopener">Download CV (PDF) ↗</a>` : ""}<a href="cv.html">Printable CV ↗</a></div>
-      ${links.length ? `<div class="profiles">${links.map((l) => `<a href="${esc(safeUrl(l.url))}"${ext(l.url)}>${ICON[l.icon] || ICON.link}<span>${esc(l.label)}</span><span class="arr">↗</span></a>`).join("")}</div>` : ""}`;
+    const body = `<div class="contact rv">
+      <div>
+        <p class="contact-lede">Email is the best way to reach me, whether it's about research, a project or the community.</p>
+        ${P.email ? `<a class="contact-mail" href="mailto:${esc(P.email)}">${esc(P.email)}</a>` : ""}
+        <div class="contact-acts">${P.email ? `<button class="btn" type="button" data-copy-email>${ICON.copy}Copy address</button>` : ""}<a class="btn" href="${esc(C.cvUrl || "cv.html")}"${C.cvUrl ? ' target="_blank" rel="noopener"' : ""}>${ICON.doc}${C.cvUrl ? "Download CV" : "View CV"}</a></div>
+      </div>
+      ${profiles.length ? `<div class="profiles">${profiles.map((l) => `<a href="${esc(safeUrl(l.url))}"${ext(l.url)}>${ICON[l.icon] || ICON.link}<span>${esc(l.label)}</span><small>${esc(l.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, ""))}</small></a>`).join("")}</div>` : ""}
+    </div>`;
     section("contact", body);
     $("[data-copy-email]")?.addEventListener("click", () => C.copy(P.email, "Email address copied"));
   }
 
+  /* ------------------------------------------------------------ toggles */
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest("[data-toggle]");
+    if (t) {
+      const el = t.closest(".pub").querySelector(t.dataset.toggle === "abs" ? "[data-abs]" : "[data-bib]");
+      el.hidden = !el.hidden; t.setAttribute("aria-expanded", !el.hidden);
+    }
+    const m = e.target.closest("[data-more]");
+    if (m) { $$(`#${m.dataset.more} [data-extra]`).forEach((r) => (r.hidden = false)); m.remove(); }
+  });
+
   /* ------------------------------------------------------------ nav */
+  const shown = $$("main > .sec").filter((s) => !s.hidden);
+  shown.forEach((s, i) => { const n = $(".sh-n", s); if (n) n.textContent = String(i + 1).padStart(2, "0"); });
   const navLinks = $("#nav-links");
-  const shown = $$("main > .sec").filter((s) => s.innerHTML.trim());
-  navLinks.innerHTML = shown.map((s) => `<a href="#${s.id}">${esc(s.dataset.nav || s.dataset.label)}</a>`).join("");
-  const cvBtn = $("#nav-cv");
-  if (cvBtn) cvBtn.href = C.cvUrl || "cv.html";
+  navLinks.innerHTML = shown.filter((s) => s.id !== "personal").map((s) => `<a href="#${s.id}">${esc(s.dataset.nav || s.dataset.label)}</a>`).join("");
   const nav = $("#nav");
   let lastY = scrollY;
   const onScroll = () => {
     const y = scrollY;
-    nav.classList.toggle("solid", y > 24);
-    const pastHero = y > innerHeight * 0.9;
-    nav.classList.toggle("tucked", pastHero && y > lastY + 4 && !nav.classList.contains("open"));
-    if (y < lastY - 4 || !pastHero) nav.classList.remove("tucked");
+    nav.classList.toggle("solid", y > 12);
+    const past = y > innerHeight * 0.8;
+    nav.classList.toggle("tucked", past && y > lastY + 4 && !nav.classList.contains("open"));
+    if (y < lastY - 4 || !past) nav.classList.remove("tucked");
     lastY = y;
   };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   const menu = $("#menu-toggle");
   menu.addEventListener("click", () => { const o = nav.classList.toggle("open"); menu.setAttribute("aria-expanded", o); });
   navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) { nav.classList.remove("open"); menu.setAttribute("aria-expanded", false); } });
-
   const linkMap = new Map($$("a", navLinks).map((a) => [a.getAttribute("href").slice(1), a]));
   const io = new IntersectionObserver((entries) => entries.forEach((e) => {
     if (e.isIntersecting) { linkMap.forEach((a) => a.classList.remove("active")); linkMap.get(e.target.id)?.classList.add("active"); }
   }), { rootMargin: "-40% 0px -55% 0px" });
   shown.forEach((s) => io.observe(s));
-  new IntersectionObserver(([e]) => { if (e.isIntersecting) linkMap.forEach((a) => a.classList.remove("active")); }, { rootMargin: "-40% 0px -55% 0px" }).observe($("#top"));
+  io.observe($("#top"));
 
   /* ------------------------------------------------------------ reveal */
   if (studio || matchMedia("(prefers-reduced-motion: reduce)").matches) $$(".rv").forEach((el) => el.classList.add("in"));
   else {
-    const rio = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -6% 0px" });
+    const rio = new IntersectionObserver((entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); rio.unobserve(e.target); } }), { rootMargin: "0px 0px -5% 0px" });
     $$(".rv").forEach((el) => rio.observe(el));
   }
 
-  /* ------------------------------------------------------------ theme */
   $("#theme-toggle").addEventListener("click", C.toggleTheme);
 
   /* ------------------------------------------------------------ JSON-LD */
   const ld = document.createElement("script");
   ld.type = "application/ld+json";
-  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: P.name, description: P.role, email: P.email ? "mailto:" + P.email : undefined, sameAs: links.map((l) => l.url).filter((u) => /^https?:/.test(u)) });
+  const edu = visible(S.journey).filter((j) => j.kind === "Education" && j.org).map((j) => ({ "@type": "CollegeOrUniversity", name: j.org }));
+  ld.textContent = JSON.stringify({
+    "@context": "https://schema.org", "@type": "Person", name: P.name, description: P.role,
+    url: S.meta.siteUrl || undefined, email: P.email ? "mailto:" + P.email : undefined,
+    address: P.location ? { "@type": "PostalAddress", addressLocality: P.location } : undefined,
+    alumniOf: edu.length ? edu : undefined,
+    sameAs: profiles.map((l) => l.url).filter((u) => /^https?:/.test(u)),
+  });
   document.head.appendChild(ld);
-
   C.draftBadge();
 
   /* ------------------------------------------------------------ command palette */
@@ -311,19 +324,20 @@
   const open = (u) => () => (/^https?:/.test(u) ? window.open(u, "_blank", "noopener") : (location.href = u));
   const cmds = [
     ...shown.map((s) => ({ label: s.dataset.label, grp: "Section", icon: "hash", run: go(s.id) })),
-    ...projects.map((p) => ({ label: p.title, grp: "Project", icon: "doc", run: pageFor(p) ? open(pageFor(p)) : go("projects") })),
-    ...visible(S.publications).map((p) => ({ label: p.title, grp: "Paper", icon: "doc", run: go("publications") })),
-    ...visible(S.writing).map((w) => ({ label: w.title, grp: "Writing", icon: "doc", run: isReal(w.url) ? open(w.url) : go("writing") })),
-    ...links.map((l) => ({ label: l.label, grp: "Profile", icon: l.icon, run: open(l.url) })),
-    ...(C.cvUrl ? [{ label: "Download CV", grp: "Action", icon: "doc", run: open(C.cvUrl) }] : []),
-    { label: "Printable CV", grp: "Action", icon: "doc", run: open("cv.html") },
+    ...projects.map((p) => {
+      const page = pageFor(p), href = page || firstLink(p.links);
+      return { label: p.title, grp: p.kind === "research" ? "Research" : "Project", icon: "doc", run: href ? open(href) : go(p.kind === "research" ? "research" : "projects") };
+    }),
+    ...visible(S.publications).map((p) => ({ label: p.title, grp: "Paper", icon: "doc", run: go("research") })),
+    ...profiles.map((l) => ({ label: l.label, grp: "Profile", icon: l.icon, run: open(l.url) })),
+    { label: C.cvUrl ? "Download CV" : "View CV", grp: "Action", icon: "doc", run: open(C.cvUrl || "cv.html") },
     ...(P.email ? [{ label: "Copy email address", grp: "Action", icon: "copy", run: () => C.copy(P.email, "Email address copied") }] : []),
     { label: "Switch light / dark", grp: "Action", icon: "sun", run: C.toggleTheme },
   ];
   let filtered = cmds, sel = 0;
   const draw = () => {
     list.innerHTML = filtered.length
-      ? filtered.slice(0, 60).map((c, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${ICON[c.icon] || ICON.arrow}<span class="lbl">${esc(c.label)}</span><span class="grp">${esc(c.grp)}</span></li>`).join("")
+      ? filtered.slice(0, 60).map((c, i) => `<li role="option" data-i="${i}" aria-selected="${i === sel}">${ICON[c.icon] || ICON.arrow}<span>${esc(c.label)}</span><span class="grp">${esc(c.grp)}</span></li>`).join("")
       : `<li class="empty">Nothing found</li>`;
     list.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: "nearest" });
   };
@@ -346,6 +360,5 @@
     else if (e.key === "/" && pal.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); openPal(); }
   });
 
-  // Jump to the hash after rendering (sections didn't exist at load time)
-  if (location.hash && location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 0); }
+  if (location.hash.length > 1) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 0); }
 })();
