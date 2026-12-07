@@ -5,7 +5,7 @@ window.SITE = {
   "updated": "2026-12-07",
   "draft": false,
   "siteUrl": "https://habeeb-a.github.io/",
-  "cvAvailable": false,
+  "cvAvailable": true,
   "photoAvailable": false
  },
  "profile": {
@@ -20,7 +20,7 @@ window.SITE = {
   "email": "habeebabdulfatahh@gmail.com",
   "githubUser": "Habeeb-A",
   "photo": "",
-  "cv": "",
+  "cv": "assets/uploads/Habeeb-Abdulfatah-CV.pdf",
   "cvUpdated": "",
   "about": "I'm Habeeb, an AI safety and evaluations researcher and a final-year Mechatronics Engineering student at Ahmadu Bello University (ABU). My work sits where three things meet: technical AI evaluations, embedded and physical systems, and building AI safety communities in the Global South.\n\nI'm first author of a paper on how mental-health language models respond to localized African English, accepted to the GlobalSouthAI workshop at NeurIPS 2026. At HeyLina.ai I build evaluation harnesses that probe model behaviour in emotionally sensitive conversations, and I co-founded AI Safety Hub Nigeria, a community of more than 250 members.\n\nI also build products, from Shapam, interstate ride booking for Nigeria's motor parks, to KABUT, an open, low-bandwidth live quiz platform. Long term, I want to specialise in evaluations for physical and robotic systems.",
   "facts": [
@@ -37,11 +37,23 @@ window.SITE = {
   "skills": [
    {
     "label": "AI safety & evals",
-    "value": "LLM evaluation harnesses, LLM-as-judge, benchmark design, sandbagging detection, black-box evaluation"
+    "value": "LLM evaluation design (LLM-as-judge, multi-turn simulated users), benchmark design, sandbagging detection, black-box evaluation, statistical testing and effect sizes"
    },
    {
-    "label": "Programming & ML",
-    "value": "Python, Jupyter, TypeScript, Next.js, Supabase/Postgres (RLS), basic ML for neuroscience data, data analysis, Softr"
+    "label": "Programming",
+    "value": "Python (primary), JavaScript/TypeScript, Java, C, SQL, Git"
+   },
+   {
+    "label": "ML & tools",
+    "value": "Hugging Face models and datasets, OpenCV, MediaPipe, Jupyter, ML for neuroscience data"
+   },
+   {
+    "label": "Software",
+    "value": "React, Next.js, Node.js/Express, REST API design, Supabase/Postgres (RLS), edge optimisation"
+   },
+   {
+    "label": "Mathematics",
+    "value": "Linear algebra, calculus, differential equations, probability and statistics"
    },
    {
     "label": "Hardware",
@@ -264,7 +276,13 @@ window.SITE = {
    "title": "Graev",
    "kind": "product",
    "status": "Live",
-   "domain": "AI tool · Grantmaking"
+   "domain": "AI tool · Grantmaking",
+   "stack": [
+    "React",
+    "Node.js/Express",
+    "REST APIs",
+    "LLMs"
+   ]
   },
   {
    "id": "cpe0mjb",
@@ -284,7 +302,7 @@ window.SITE = {
    "id": "0g3bqc9",
    "year": 2026,
    "featured": false,
-   "summary": "A black-box benchmark for detecting sandbagging (strategic underperformance) in Gemini 2.5. It reported an honest null result.",
+   "summary": "A black-box benchmark for detecting sandbagging (strategic underperformance) in Gemini 2.5. It found an honest null result, which I am developing into a write-up.",
    "links": {
     "code": "https://github.com/Habeeb-A/sandbagbench-lite"
    },
@@ -339,16 +357,21 @@ window.SITE = {
   },
   {
    "id": "b5yruno",
-   "year": 2026,
+   "year": 2025,
    "featured": false,
-   "summary": "Real-time facial analysis for health monitoring.",
+   "summary": "A real-time computer vision pipeline that tracks 468 facial landmarks to estimate vital signs and emotional states, for low-resource healthcare settings. Built during my DS Hub internship.",
    "links": {
     "code": "https://github.com/Habeeb-A/VillageMed-Symptom-Tracker"
    },
    "title": "VillageMed Symptom Tracker",
    "kind": "other",
    "status": "",
-   "domain": "Health · Computer vision"
+   "domain": "Health · Computer vision",
+   "stack": [
+    "Python",
+    "OpenCV",
+    "MediaPipe"
+   ]
   },
   {
    "id": "82ez9lq",
@@ -372,7 +395,11 @@ window.SITE = {
    "links": {},
    "kind": "other",
    "status": "",
-   "domain": "Mobility · Computer vision"
+   "domain": "Mobility · Computer vision",
+   "stack": [
+    "Python",
+    "Computer vision"
+   ]
   },
   {
    "id": "c3v0b6f",
@@ -506,7 +533,7 @@ window.SITE = {
    "place": "",
    "start": "2025",
    "end": "now",
-   "desc": "Leads research and technical programs for a 250+ member community; designing a 4-week fellowship where people with AI safety backgrounds make short videos on how AI risk affects the Global South; organising government–tech convenings on AI safety as national security.",
+   "desc": "Nigeria's first AI safety organisation. Leads research and technical programs for a 250+ member community; designing a 4-week fellowship where people with AI safety backgrounds make short videos on how AI risk affects the Global South; organising government–tech convenings on AI safety as national security.",
    "url": "https://aisafetyhubng.com"
   },
   {
@@ -589,13 +616,13 @@ window.SITE = {
   {
    "id": "7h8e1q9",
    "kind": "Research",
-   "title": "AI/ML Intern",
-   "org": "DSHub",
-   "place": "",
+   "title": "AI/ML Engineering Intern",
+   "org": "DS Hub",
+   "place": "Remote",
    "start": "2025-09",
    "end": "2025-10",
    "url": "",
-   "desc": "Research and development of AI systems for healthcare challenges in underserved communities; supported design and testing, and translated healthcare needs into machine-learning specifications."
+   "desc": "Built a real-time computer vision pipeline in Python (OpenCV, MediaPipe) that tracks 468 facial landmarks to estimate vital signs and emotional states for low-resource healthcare settings (VillageMed), and optimised it for low-latency inference on edge devices."
   },
   {
    "id": "wpmzjbb",
@@ -649,7 +676,7 @@ window.SITE = {
    "place": "Zaria, Nigeria",
    "start": "2023-01",
    "end": "2027",
-   "desc": "Final-year project direction: drone technology combining AI and robotics.",
+   "desc": "Relevant coursework: computer programming, Java, engineering mathematics, control systems, embedded systems, electronic circuits. Final-year project direction: drone technology combining AI and robotics.",
    "url": ""
   },
   {
@@ -678,19 +705,19 @@ window.SITE = {
   {
    "id": "ccdotwf",
    "kind": "Program",
-   "title": "TReND-CaMinA school in Machine Learning & Computational Neuroscience",
-   "org": "",
+   "title": "TReND-CaMinA: Computational Neuroscience & Machine Learning in Africa",
+   "org": "Dedan Kimathi University",
    "place": "Kenya",
    "start": "2026",
    "end": "",
-   "desc": "Final project: classifying neurons into brain regions.",
+   "desc": "Fully funded, with a 1.9% acceptance rate and faculty from Carnegie Mellon, the Allen Institute, Janelia-HHMI and Mila. Final project: classifying neurons into brain regions.",
    "url": "https://trendinafrica.org/trend-camina/"
   },
   {
    "id": "j87mbi9",
    "kind": "Program",
    "title": "Cooperative AI Research Fellowship",
-   "org": "",
+   "org": "Cooperative AI Foundation / CHAI, UC Berkeley",
    "place": "",
    "start": "",
    "end": "",
@@ -788,13 +815,13 @@ window.SITE = {
   {
    "id": "nzyxzj4",
    "kind": "Program",
-   "title": "Harvard CS50: Computer Science",
-   "org": "edX",
+   "title": "CS50: Introduction to Computer Science",
+   "org": "Harvard University / edX",
    "place": "",
    "start": "2024-02",
    "end": "",
    "url": "",
-   "desc": ""
+   "desc": "C, Python, SQL and JavaScript; algorithms, data structures and memory management."
   },
   {
    "id": "ggih7vs",
@@ -811,9 +838,9 @@ window.SITE = {
    "id": "hmeu2yu",
    "kind": "Program",
    "title": "AI Alignment course",
-   "org": "",
+   "org": "European Network for AI Safety (ENAIS)",
    "place": "",
-   "start": "",
+   "start": "2025-07",
    "end": "",
    "url": "",
    "desc": ""
@@ -943,7 +970,7 @@ window.SITE = {
    "org": "Global Challenges Project",
    "place": "Oxford, UK",
    "url": "",
-   "desc": "Selected for an intensive workshop on analysing and mitigating global catastrophic risks, including AI safety, biosecurity and pandemics."
+   "desc": "Invited to an intensive workshop on AI safety, biosecurity and other global catastrophic risks."
   },
   {
    "id": "c4xe7hq",
