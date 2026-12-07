@@ -189,7 +189,7 @@
       title: (e) => e.title || "Untitled", sub: (e) => [e.kind, e.org, e.start].filter(Boolean).join(" · "),
       defaults: () => ({ kind: "Program", title: "", org: "", place: "", start: "", end: "", desc: "", url: "" }),
       fields: [
-        { k: "kind", label: "Type", type: "select", half: true, options: [{ v: "Research", l: "Research position" }, { v: "Community", l: "Community & leadership" }, { v: "Education", l: "Education / degree" }, { v: "Work", l: "Work / industry" }, { v: "Teaching", l: "Teaching / facilitation" }, { v: "Program", l: "Program, school or fellowship" }, { v: "Award", l: "Award or honour" }] },
+        { k: "kind", label: "Type", type: "select", half: true, options: [{ v: "Research", l: "Research position" }, { v: "Community", l: "Community & leadership" }, { v: "Education", l: "Education / degree" }, { v: "Work", l: "Work / industry" }, { v: "Teaching", l: "Teaching / facilitation" }, { v: "Volunteer", l: "Volunteering" },{ v: "Program", l: "Program, school or fellowship" }, { v: "Award", l: "Award or honour" }] },
         { k: "title", label: "Title", type: "text", req: true, half: true, placeholder: "e.g. B.Sc. Computer Science" },
         { k: "org", label: "Organisation", type: "text", half: true },
         { k: "place", label: "Location", type: "text", half: true },
@@ -212,7 +212,7 @@
       importers: ["link"],
       fields: [
         { k: "title", label: "Title", type: "text", req: true },
-        { k: "role", label: "Your role", type: "select", half: true, options: ["Hosted", "Organised", "Workshop", "Talk", "Lecture", "Panel", "Poster", "Participant", "Mentor", "Judge", "Attended"] },
+        { k: "role", label: "Your role", type: "select", half: true, options: ["Hosted", "Organised", "Workshop", "Talk", "Lecture", "Panel", "Poster", "Participant", "Volunteer", "Mentor", "Judge", "Attended"] },
         { k: "date", label: "Date", type: "month", half: true },
         { k: "org", label: "Organisation / event", type: "text", half: true },
         { k: "place", label: "Location", type: "text", half: true, placeholder: "City, Online, Hybrid…" },

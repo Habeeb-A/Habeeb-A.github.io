@@ -159,7 +159,8 @@
 
   /* ------------------------------------------------------------ community */
   {
-    const items = visible(S.journey).filter((j) => j.kind === "Community").sort(byJourney);
+    // Community and Experience keep the order set in the Studio (drag to reorder).
+    const items = visible(S.journey).filter((j) => j.kind === "Community");
     const body = items.length ? `<div class="grid-2 rv">${items.map((j) => {
       const head = j.org || j.title, role = j.org ? j.title : "";
       const past = j.end && !ongoing(j.end);
@@ -178,7 +179,7 @@
   {
     const KINDS = [["Research", "Research"], ["Work", "Work"], ["Teaching", "Facilitation"]];
     const label = Object.fromEntries(KINDS);
-    const items = visible(S.journey).filter((j) => label[j.kind]).sort(byJourney);
+    const items = visible(S.journey).filter((j) => label[j.kind]);
     const present = KINDS.filter(([k]) => items.some((j) => j.kind === k));
     const lens = present.length > 1 ? `<div class="lens rv" role="toolbar" aria-label="Filter experience"><button type="button" data-k="all" aria-pressed="true">All<sup>${items.length}</sup></button>${present.map(([k, l]) => `<button type="button" data-k="${k}" aria-pressed="false">${esc(l)}<sup>${items.filter((j) => j.kind === k).length}</sup></button>`).join("")}</div>` : "";
     const body = items.length ? `${lens}<ol class="tl rv">${items.map((j) => `
@@ -197,6 +198,16 @@
       $$("#experience .lens button").forEach((x) => x.setAttribute("aria-pressed", x === b));
       $$("#experience .tl li").forEach((li) => li.classList.toggle("hide", b.dataset.k !== "all" && li.dataset.k !== b.dataset.k));
     });
+  }
+
+  /* ------------------------------------------------------------ volunteering */
+  {
+    const items = visible(S.journey).filter((j) => j.kind === "Volunteer").sort(byJourney);
+    section("volunteering", items.length ? `<div class="rows rv">${items.map((j) => `<div>
+        <span class="d">${esc(C.period(j.start, j.end))}</span>
+        <div><h4>${esc(j.title)}${j.org ? `, ${title(j.org, j.url)}` : ""}</h4>${j.desc ? `<p>${esc(j.desc)}</p>` : ""}</div>
+        <div class="r">${j.place ? `<span class="tag">${esc(j.place)}</span>` : ""}</div>
+      </div>`).join("")}</div>` : "");
   }
 
   /* ------------------------------------------------------------ education */
@@ -273,7 +284,7 @@
   const shown = $$("main > .sec").filter((s) => !s.hidden);
   shown.forEach((s, i) => { const n = $(".sh-n", s); if (n) n.textContent = String(i + 1).padStart(2, "0"); });
   const navLinks = $("#nav-links");
-  navLinks.innerHTML = shown.filter((s) => s.id !== "personal").map((s) => `<a href="#${s.id}">${esc(s.dataset.nav || s.dataset.label)}</a>`).join("");
+  navLinks.innerHTML = shown.filter((s) => !["personal", "volunteering"].includes(s.id)).map((s) => `<a href="#${s.id}">${esc(s.dataset.nav || s.dataset.label)}</a>`).join("");
   const nav = $("#nav");
   let lastY = scrollY;
   const onScroll = () => {

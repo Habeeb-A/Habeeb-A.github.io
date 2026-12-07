@@ -52,7 +52,7 @@
         "value": "English, Hausa and Yoruba (native); Arabic (professional working)"
       }
     ],
-    "tagline": "AI safety & evaluations · Mechatronics · Community building",
+    "tagline": "AI safety & evaluations · Machine learning · Computational neuroscience · Mechatronics · Community building",
     "highlights": [
       {
         "label": "NeurIPS 2026",
@@ -122,7 +122,7 @@
       "org": "AI Safety Hub Nigeria",
       "period": "",
       "desc": "Research and technical programs for a 250+ member AI safety community.",
-      "url": ""
+      "url": "https://aisafetyhubng.com"
     },
     {
       "id": "rakfr6t",
@@ -142,10 +142,10 @@
     },
     {
       "id": "hefy62v",
-      "role": "Facilitator, Accelerator Program",
-      "org": "Effective Thesis",
+      "role": "Campus Director, Effective Thesis Accelerator cohort",
+      "org": "EA ABU",
       "period": "Oct 2026 – now",
-      "desc": "",
+      "desc": "Helping ABU students develop fundable, impactful thesis projects.",
       "url": ""
     }
   ],
@@ -159,7 +159,7 @@
     {
       "id": "60nyhji",
       "date": "2026-10",
-      "text": "Started as a facilitator for the **Effective Thesis Accelerator**, and ran a cohort at ABU as campus director.",
+      "text": "Became campus director for an **Effective Thesis Accelerator** cohort at ABU.",
       "url": ""
     },
     {
@@ -267,11 +267,13 @@
       "year": "",
       "featured": true,
       "summary": "Your year, written by your friends: an anonymous-link app where friends say what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027.",
-      "links": {},
+      "links": {
+        "website": "https://hindsight-two.vercel.app/"
+      },
       "title": "Hindsight",
       "body": "A shareable anonymous-link app for the end of the year. Friends tell you what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027.\n\n- A “Wrapped by your friends” animated story\n- Share cards for every platform\n\n## Status\n\nIn build.",
       "kind": "product",
-      "status": "In build",
+      "status": "Live",
       "domain": "Social"
     },
     {
@@ -383,37 +385,17 @@
       "domain": "Mental health"
     },
     {
-      "id": "cy327n9",
-      "year": 2026,
-      "featured": false,
-      "summary": "A concept note proposing a way to give early-career AI safety talent real proof-of-work experience on meaningful projects. Reviewed by experienced AI safety professionals.",
-      "links": {},
-      "title": "Skills4Impacts",
-      "kind": "other",
-      "status": "Concept note",
-      "domain": "AI safety field-building"
-    },
-    {
       "id": "7mwxyou",
       "year": "",
       "featured": false,
       "summary": "A thinking tool that turns raw ideas into structured thoughts and schedules any tasks it detects.",
-      "links": {},
+      "links": {
+        "website": "https://noum-app.vercel.app"
+      },
       "title": "Nous",
       "kind": "product",
-      "status": "Coming soon",
+      "status": "Live",
       "domain": "Productivity"
-    },
-    {
-      "id": "ztvj9xl",
-      "year": "",
-      "featured": false,
-      "summary": "An AI-generated short film about nations racing to put data centers in a crowded low Earth orbit, and the fight for fair access.",
-      "links": {},
-      "title": "Last Orbit",
-      "kind": "other",
-      "status": "Coming soon",
-      "domain": "Short film"
     },
     {
       "id": "2f2vfl8",
@@ -513,28 +495,6 @@
   ],
   "journey": [
     {
-      "id": "g9ak0rw",
-      "kind": "Research",
-      "title": "AI Safety & Evaluations Research Intern",
-      "org": "HeyLina.ai",
-      "place": "UK (remote)",
-      "start": "2026-02",
-      "end": "now",
-      "desc": "Built a multi-turn actor/judge LLM evaluation harness and testing frameworks that systematically probe model behaviour. Analysed quantitative and qualitative metrics to find vulnerabilities, focusing on safety in emotionally sensitive conversations.",
-      "url": ""
-    },
-    {
-      "id": "xuig4b7",
-      "kind": "Research",
-      "title": "Research: hospitality worker placement corridors",
-      "org": "Africa Jobs Fund (AJF)",
-      "place": "",
-      "start": "",
-      "end": "",
-      "desc": "Researched foreign-owned resorts for AJF's hospitality worker placement corridors.",
-      "url": ""
-    },
-    {
       "id": "swfmim3",
       "kind": "Community",
       "title": "Co-founder; Research & Technical Lead",
@@ -543,7 +503,7 @@
       "start": "2025",
       "end": "now",
       "desc": "Leads research and technical programs for a 250+ member community; designing a 4-week fellowship where people with AI safety backgrounds make short videos on how AI risk affects the Global South; organising government–tech convenings on AI safety as national security.",
-      "url": "https://aisafetyhubng.github.io/ASH-Nigeria-Website"
+      "url": "https://aisafetyhubng.com"
     },
     {
       "id": "s5y8bef",
@@ -579,14 +539,36 @@
       "url": ""
     },
     {
-      "id": "7e6o8wc",
-      "kind": "Teaching",
-      "title": "Facilitator, Accelerator Program",
-      "org": "Effective Thesis",
-      "place": "Remote",
-      "start": "2026-10",
+      "id": "9jypeb9",
+      "kind": "Community",
+      "title": "Animal welfare advocacy",
+      "org": "Nigeria Veterinary Curriculum Initiative",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "Advocating for animal welfare in Nigerian veterinary curricula. Microgrant-funded.",
+      "url": ""
+    },
+    {
+      "id": "g9ak0rw",
+      "kind": "Research",
+      "title": "AI Safety & Evaluations Research Intern",
+      "org": "HeyLina.ai",
+      "place": "UK (remote)",
+      "start": "2026-02",
       "end": "now",
-      "desc": "",
+      "desc": "Built a multi-turn actor/judge LLM evaluation harness and testing frameworks that systematically probe model behaviour. Analysed quantitative and qualitative metrics to find vulnerabilities, focusing on safety in emotionally sensitive conversations.",
+      "url": ""
+    },
+    {
+      "id": "m087ygx",
+      "kind": "Work",
+      "title": "Intern",
+      "org": "Concept to Product (C2P) Lab, Dept. of Computer Engineering, ABU",
+      "place": "",
+      "start": "2026",
+      "end": "",
+      "desc": "Ran a campus-wide needs survey (the ABU Campus Solutions Survey) to find a project that serves ABU students and lecturers.",
       "url": ""
     },
     {
@@ -601,15 +583,59 @@
       "url": ""
     },
     {
-      "id": "m087ygx",
-      "kind": "Work",
-      "title": "Intern",
-      "org": "Concept to Product (C2P) Lab, Dept. of Computer Engineering, ABU",
+      "id": "7h8e1q9",
+      "kind": "Research",
+      "title": "AI/ML Intern",
+      "org": "DSHub",
       "place": "",
-      "start": "2026",
-      "end": "",
-      "desc": "Ran a campus-wide needs survey (the ABU Campus Solutions Survey) to find a project that serves ABU students and lecturers.",
-      "url": ""
+      "start": "2025-09",
+      "end": "2025-10",
+      "url": "",
+      "desc": "Research and development of AI systems for healthcare challenges in underserved communities; supported design and testing, and translated healthcare needs into machine-learning specifications."
+    },
+    {
+      "id": "wpmzjbb",
+      "kind": "Research",
+      "title": "Co-Chair of Research",
+      "org": "BioMedizone",
+      "place": "",
+      "start": "2023-07",
+      "end": "2025-04",
+      "url": "",
+      "desc": "Led and coordinated student research projects in biomedical science and global health, and mentored young researchers."
+    },
+    {
+      "id": "uvctsbb",
+      "kind": "Teaching",
+      "title": "Co-Facilitator, AI Safety Reading & Discussion Group",
+      "org": "Effective Altruism Nigeria",
+      "place": "",
+      "start": "2025-08",
+      "end": "2025-10",
+      "url": "",
+      "desc": "Weekly discussions on AI safety, governance and frontier AI risks."
+    },
+    {
+      "id": "jk81gfl",
+      "kind": "Teaching",
+      "title": "Facilitator",
+      "org": "Effective Altruism Hungary",
+      "place": "",
+      "start": "2025-02",
+      "end": "2025-04",
+      "url": "",
+      "desc": "Led interactive sessions for students on the core ideas of effective altruism and how to apply them."
+    },
+    {
+      "id": "6jisdye",
+      "kind": "Work",
+      "title": "Writer",
+      "org": "SCOOPER CI",
+      "place": "",
+      "start": "2021-08",
+      "end": "2022",
+      "url": "",
+      "desc": "Researched and wrote articles on technology news."
     },
     {
       "id": "lzw00un",
@@ -745,72 +771,6 @@
       "url": ""
     },
     {
-      "id": "7h8e1q9",
-      "kind": "Research",
-      "title": "AI/ML Intern",
-      "org": "DSHub",
-      "place": "",
-      "start": "2025-09",
-      "end": "2025-10",
-      "url": "",
-      "desc": "Research and development of AI systems for healthcare challenges in underserved communities; supported design and testing, and translated healthcare needs into machine-learning specifications."
-    },
-    {
-      "id": "wpmzjbb",
-      "kind": "Research",
-      "title": "Co-Chair of Research",
-      "org": "BioMedizone",
-      "place": "",
-      "start": "2023-07",
-      "end": "2025-04",
-      "url": "",
-      "desc": "Led and coordinated student research projects in biomedical science and global health, and mentored young researchers."
-    },
-    {
-      "id": "uvctsbb",
-      "kind": "Teaching",
-      "title": "Co-Facilitator, AI Safety Reading & Discussion Group",
-      "org": "Effective Altruism Nigeria",
-      "place": "",
-      "start": "2025-08",
-      "end": "2025-10",
-      "url": "",
-      "desc": "Weekly discussions on AI safety, governance and frontier AI risks."
-    },
-    {
-      "id": "jk81gfl",
-      "kind": "Teaching",
-      "title": "Facilitator",
-      "org": "Effective Altruism Hungary",
-      "place": "",
-      "start": "2025-02",
-      "end": "2025-04",
-      "url": "",
-      "desc": "Led interactive sessions for students on the core ideas of effective altruism and how to apply them."
-    },
-    {
-      "id": "qmpocqq",
-      "kind": "Community",
-      "title": "Campus Ambassador",
-      "org": "International Model United Nations Association (IMUNA)",
-      "place": "",
-      "start": "2023-02",
-      "end": "2023-11",
-      "url": "",
-      "desc": ""
-    },
-    {
-      "id": "6jisdye",
-      "kind": "Work",
-      "title": "Writer",
-      "org": "SCOOPER CI",
-      "place": "",
-      "start": "2021-08",
-      "end": "2022",
-      "url": "",
-      "desc": "Researched and wrote articles on technology news."
-    },
-    {
       "id": "ry60ow8",
       "kind": "Program",
       "title": "Solver, Youth Innovation Challenge",
@@ -877,25 +837,36 @@
       "desc": ""
     },
     {
-      "id": "9jypeb9",
-      "kind": "Community",
-      "title": "Animal welfare advocacy",
-      "org": "Nigeria Veterinary Curriculum Initiative",
-      "place": "",
-      "start": "",
+      "id": "svj75g7",
+      "kind": "Volunteer",
+      "title": "Speaker liaison",
+      "org": "Effective Altruism Nigeria",
+      "place": "Abuja, Nigeria",
+      "start": "2025-07",
       "end": "",
-      "desc": "Advocating for animal welfare in Nigerian veterinary curricula, with faculty advisor Dr. Buhari and institutional sponsor Prof. Kawu. Microgrant-funded.",
+      "desc": "Speaker liaison for EAGxNigeria 2025, a conference in Abuja.",
+      "url": "https://www.effectivealtruism.org/ea-global/events/eagxnigeria-2025"
+    },
+    {
+      "id": "8ka6u1j",
+      "kind": "Volunteer",
+      "title": "Mentor & session moderator",
+      "org": "Centre for Effective Altruism",
+      "place": "",
+      "start": "2025-12",
+      "end": "",
+      "desc": "Mentor and moderator for EA Connect.",
       "url": ""
     },
     {
-      "id": "yjovsw2",
-      "kind": "Community",
-      "title": "Animal welfare advocacy",
-      "org": "Animal Advocacy Project",
+      "id": "883yhl5",
+      "kind": "Volunteer",
+      "title": "Logistics volunteer",
+      "org": "Centre for Effective Altruism",
       "place": "",
-      "start": "",
+      "start": "2025-06",
       "end": "",
-      "desc": "Microgrant-funded animal welfare advocacy.",
+      "desc": "Part of the logistics operations team.",
       "url": ""
     }
   ],
@@ -1011,6 +982,36 @@
       "place": "",
       "url": "",
       "desc": "Team The Futurists; built Smart Drive, a computer-vision pothole detector."
+    },
+    {
+      "id": "2o84ziz",
+      "date": "2025-07",
+      "title": "EAGxNigeria 2025",
+      "role": "Volunteer",
+      "org": "Centre for Effective Altruism",
+      "place": "Abuja, Nigeria",
+      "url": "https://www.effectivealtruism.org/ea-global/events/eagxnigeria-2025",
+      "desc": "Volunteered as a speaker liaison."
+    },
+    {
+      "id": "h7b0wu5",
+      "date": "2025",
+      "title": "EA Global: London 2025",
+      "role": "Attended",
+      "org": "Centre for Effective Altruism",
+      "place": "London, UK",
+      "url": "",
+      "desc": ""
+    },
+    {
+      "id": "7k72rye",
+      "date": "2026-05",
+      "title": "EA Global: London 2026",
+      "role": "Attended",
+      "org": "Centre for Effective Altruism",
+      "place": "London, UK",
+      "url": "",
+      "desc": ""
     }
   ]
 }
