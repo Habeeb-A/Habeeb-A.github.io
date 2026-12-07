@@ -1,0 +1,11 @@
+# Private working material: never published
+inbox/
+data/backups/
+data/*.tmp
+.claude/settings.local.json
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
