@@ -12,10 +12,10 @@ Static personal site (no build step) for a researcher in ML, robotics and comput
 - Every list entry has a short unique `id` (random 7 chars) and an optional `hidden: true` (draft, not shown).
 - `projects[]`: `title, year, tags[] (ml|robo|neuro; first = thumbnail style), featured, summary, links{code,demo,paper,pdf,arxiv,video,slides,website,…}, image, role, collaborators, stack[], body (markdown-lite → gets its own project page), github, stars`.
 - `publications[]`: `title, authors (comma-separated), venue, year, type (Conference|Journal|Workshop|Preprint|Thesis|Book chapter|Poster|Abstract), status (""|Under review|Accepted|To appear|In preparation), selected, links{}, abstract, bibtex`.
-- `journey[]`: `kind (Research|Education|Work|Teaching|Program|Award), title, org, place, start (YYYY or YYYY-MM), end (YYYY[-MM] | "now" | "" for single date), desc, url`, plus for degrees `grade, thesis, advisors`.
+- `journey[]`: `kind (Research|Community|Education|Work|Teaching|Program|Award), title, org, place, start (YYYY or YYYY-MM), end (YYYY[-MM] | "now" | "" for single date), desc, url`, plus for degrees `grade, thesis, advisors`.
 - `news[]`: `date (YYYY-MM), text (one or two sentences; **bold** and [links](url) allowed), url`. Good home for dated facts from notes (acceptances, new roles, talks).
-- `events[]`: `date (YYYY-MM), title, role (Hosted|Organised|Workshop|Talk|Lecture|Panel|Mentor|Judge|Attended), org, place, url, desc`.
-- `writing[]`: `title, date, venue, url, blurb`. `now[]`: `role, org, period, desc, url`. `profile.personal`: optional short "Outside work" note (markdown). `links[]`: `label, url, icon (github|scholar|linkedin|orcid|x|researchgate|medium|youtube|mail|link)`.
+- `events[]`: `date (YYYY-MM), title, role (Hosted|Organised|Workshop|Talk|Lecture|Panel|Poster|Participant|Mentor|Judge|Attended), org, place, url, desc`.
+- `writing[]`: `title, date, venue, url, blurb`. `now[]`: `role, org, period, desc, url`. `profile.personal`: optional short "Outside work" note (markdown). `profile.skills`: `[{label, value}]`, shown on the printable CV. `links[]`: `label, url, icon (github|scholar|linkedin|orcid|x|researchgate|medium|youtube|mail|link)`.
 - Uploaded files go in `assets/uploads/`; reference them with relative paths like `assets/uploads/photo.jpg`.
 
 ## "Process my inbox"

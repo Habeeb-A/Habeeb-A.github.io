@@ -60,6 +60,7 @@
         { k: "about", label: "About you", type: "markdown", rows: 10, help: "Leave a blank line between paragraphs. The first paragraph is shown larger." },
         { k: "personal", label: "Outside work (optional)", type: "markdown", rows: 4, help: "A short, personal note: hobbies, what you read, where to find you for coffee. Gets its own small section; leave empty to hide it." },
         { k: "facts", label: "Quick facts", type: "pairs", help: "Short label + value pairs shown next to your bio." },
+        { k: "skills", label: "Skills", type: "pairs", help: "Area + skills, e.g. “Programming” → “Python, TypeScript”. Shown on the printable CV." },
         { sep: "Contact & location" },
         { k: "email", label: "Public email", type: "email", half: true },
         { k: "githubUser", label: "GitHub username", type: "text", half: true, help: "Used to import your repositories." },
@@ -185,7 +186,7 @@
       title: (e) => e.title || "Untitled", sub: (e) => [e.kind, e.org, e.start].filter(Boolean).join(" · "),
       defaults: () => ({ kind: "Program", title: "", org: "", place: "", start: "", end: "", desc: "", url: "" }),
       fields: [
-        { k: "kind", label: "Type", type: "select", half: true, options: [{ v: "Research", l: "Research position" }, { v: "Education", l: "Education / degree" }, { v: "Work", l: "Work / industry" }, { v: "Teaching", l: "Teaching / TA" }, { v: "Program", l: "Program, school or fellowship" }, { v: "Award", l: "Award or honour" }] },
+        { k: "kind", label: "Type", type: "select", half: true, options: [{ v: "Research", l: "Research position" }, { v: "Community", l: "Community & leadership" }, { v: "Education", l: "Education / degree" }, { v: "Work", l: "Work / industry" }, { v: "Teaching", l: "Teaching / facilitation" }, { v: "Program", l: "Program, school or fellowship" }, { v: "Award", l: "Award or honour" }] },
         { k: "title", label: "Title", type: "text", req: true, half: true, placeholder: "e.g. B.Sc. Computer Science" },
         { k: "org", label: "Organisation", type: "text", half: true },
         { k: "place", label: "Location", type: "text", half: true },
@@ -208,7 +209,7 @@
       importers: ["link"],
       fields: [
         { k: "title", label: "Title", type: "text", req: true },
-        { k: "role", label: "Your role", type: "select", half: true, options: ["Hosted", "Organised", "Workshop", "Talk", "Lecture", "Panel", "Mentor", "Judge", "Attended"] },
+        { k: "role", label: "Your role", type: "select", half: true, options: ["Hosted", "Organised", "Workshop", "Talk", "Lecture", "Panel", "Poster", "Participant", "Mentor", "Judge", "Attended"] },
         { k: "date", label: "Date", type: "month", half: true },
         { k: "org", label: "Organisation / event", type: "text", half: true },
         { k: "place", label: "Location", type: "text", half: true, placeholder: "City, Online, Hybrid…" },

@@ -1,304 +1,496 @@
 {
   "meta": {
     "updated": "2026-12-07",
-    "draft": true,
+    "draft": false,
     "siteUrl": "https://habeeb-a.github.io/"
   },
   "profile": {
     "name": "Habeeb Abdulfatah",
     "initials": "HA",
-    "authorName": "H. Abdulfatah",
-    "role": "Machine learning, robotics & computational neuroscience",
-    "status": "Currently working on learning-based control for robots",
-    "headline": "I study how brains learn and move, and use what I find to build better **learning machines** and **robots**.",
-    "location": "City, Country",
-    "timezone": "",
-    "email": "hello@your-domain.com",
-    "githubUser": "",
+    "authorName": "Abdulfatah Habeeb",
+    "role": "AI safety & evaluations researcher · Mechatronics engineer · Community builder",
+    "status": "Paper accepted at the GlobalSouthAI workshop, NeurIPS 2026",
+    "headline": "I work on how to evaluate AI systems for safety, from language models today to **robots** tomorrow, and help build the **AI safety** community across Nigeria and the Global South.",
+    "location": "Abuja, Nigeria",
+    "timezone": "Africa/Lagos",
+    "email": "habeebabdulfatahh@gmail.com",
+    "githubUser": "Habeeb-A",
     "photo": "",
-    "cv": "assets/cv.pdf",
-    "cvUpdated": "December 2026",
-    "about": "I work where machine learning, robotics and computational neuroscience overlap. The questions that pull me in are the ones brains handle easily and machines still struggle with: learning from very little data, moving through a cluttered physical world, adapting without being retrained.\n\nMy work goes in three directions. I use machine learning to model neural circuits, I use what we know about neural circuits to design learning algorithms, and I put those algorithms into robots that have to act in the real world.\n\nOutside research I spend a lot of time on community: running workshops, organising events, and helping people find a way into AI and neuroscience.",
+    "cv": "",
+    "cvUpdated": "",
+    "about": "I'm Habeeb, a final-year Mechatronics Engineering student at Ahmadu Bello University (ABU), Zaria, and an AI safety and evaluations researcher. My work sits where three things meet: technical AI evaluations, embedded and physical systems, and building AI safety communities in the Global South.\n\nI'm first author of a paper on how mental-health language models respond to localized African English, accepted to the GlobalSouthAI workshop at NeurIPS 2026. I've built evaluation harnesses as a research intern at HeyLina.ai, and I co-founded AI Safety Hub Nigeria, a community of more than 250 members.\n\nAlongside research I build products, from Shapam, an interstate ride-booking app for Nigeria's motor parks, to KABUT, an open, low-bandwidth live quiz platform. Long term, I want to become a leading AI safety researcher, specialising in evaluations for physical and robotic systems.",
     "facts": [
       {
-        "label": "Focus",
-        "value": "Learning, control, neural computation"
+        "label": "Studying",
+        "value": "B.Eng. Mechatronics Engineering, ABU (expected 2027)"
       },
       {
-        "label": "Open to",
-        "value": "Collaborations, talks and mentoring"
+        "label": "Focus",
+        "value": "AI evaluations, from language models to robots"
+      },
+      {
+        "label": "Also",
+        "value": "AI governance for the Global South"
+      },
+      {
+        "label": "Community",
+        "value": "Co-founder, AI Safety Hub Nigeria (250+ members)"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Hausa, Yoruba, Arabic"
       }
     ],
-    "personal": ""
+    "personal": "",
+    "skills": [
+      {
+        "label": "AI safety & evals",
+        "value": "LLM evaluation harnesses, LLM-as-judge, benchmark design, sandbagging detection, black-box evaluation"
+      },
+      {
+        "label": "Programming & ML",
+        "value": "Python, Jupyter, TypeScript, Next.js, Supabase/Postgres (RLS), basic ML for neuroscience data, data analysis, Softr"
+      },
+      {
+        "label": "Hardware",
+        "value": "Mechatronics, embedded systems, robotics and drones"
+      },
+      {
+        "label": "Community & ops",
+        "value": "Founding and running groups, program design, event organising, grant writing, partnerships with government and civil society"
+      },
+      {
+        "label": "Languages",
+        "value": "English, Hausa and Yoruba (native); Arabic (professional working)"
+      }
+    ]
   },
   "links": [
     {
-      "id": "l1",
+      "id": "reb2mjm",
       "label": "GitHub",
-      "url": "https://github.com/your-handle",
+      "url": "https://github.com/Habeeb-A",
       "icon": "github"
+    },
+    {
+      "id": "w98cp9v",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/abdulfatah-habeeb",
+      "icon": "linkedin"
     },
     {
       "id": "l2",
       "label": "Google Scholar",
       "url": "https://scholar.google.com/citations?user=XXXX",
-      "icon": "scholar"
-    },
-    {
-      "id": "l3",
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/your-handle",
-      "icon": "linkedin"
+      "icon": "scholar",
+      "hidden": true
     },
     {
       "id": "l4",
       "label": "ORCID",
       "url": "https://orcid.org/0000-0000-0000-0000",
-      "icon": "orcid"
+      "icon": "orcid",
+      "hidden": true
     },
     {
       "id": "l5",
       "label": "X",
       "url": "https://x.com/your-handle",
-      "icon": "x"
+      "icon": "x",
+      "hidden": true
     }
   ],
   "now": [
     {
-      "id": "n1",
-      "role": "Research Assistant",
-      "org": "Your Lab, Your University",
-      "period": "2025 – now",
-      "desc": "Learning-based control for legged robots and manipulators.",
+      "id": "ifek4v3",
+      "role": "AI Safety & Evaluations Research Intern",
+      "org": "HeyLina.ai",
+      "period": "Feb 2026 – now",
+      "desc": "Testing frameworks and a multi-turn actor/judge evaluation harness that probe model behaviour, with a focus on safety in emotionally sensitive conversations.",
       "url": ""
     },
     {
-      "id": "n2",
-      "role": "Founder",
-      "org": "Your community or initiative",
-      "period": "2024 – now",
-      "desc": "Workshops and reading groups on AI and neuroscience.",
+      "id": "78nol8l",
+      "role": "Co-founder; Research & Technical Lead",
+      "org": "AI Safety Hub Nigeria",
+      "period": "",
+      "desc": "Research and technical programs for a 250+ member AI safety community.",
       "url": ""
     },
     {
-      "id": "n3",
-      "role": "Fellow",
-      "org": "Program or fellowship name",
-      "period": "2026",
-      "desc": "Machine learning research fellowship.",
+      "id": "rakfr6t",
+      "role": "Policy Lead",
+      "org": "PauseAI Nigeria",
+      "period": "Jan 2026 – now",
+      "desc": "Policy research, briefings and government engagement for the first West African chapter of PauseAI Global.",
+      "url": ""
+    },
+    {
+      "id": "8n8z13p",
+      "role": "Founder & President",
+      "org": "EA ABU",
+      "period": "Jan 2024 – now",
+      "desc": "Nigeria's largest student effective altruism group.",
+      "url": ""
+    },
+    {
+      "id": "hefy62v",
+      "role": "Facilitator, Accelerator Program",
+      "org": "Effective Thesis",
+      "period": "Oct 2026 – now",
+      "desc": "",
       "url": ""
     }
   ],
   "news": [
     {
-      "id": "n1",
-      "date": "2026-11",
-      "text": "Our paper **Spiking neural networks for energy-efficient robot locomotion** was accepted (sample).",
+      "id": "nb6zlor",
+      "date": "2026",
+      "text": "Our paper **Evaluating Mental Health LLM Responses to Localized African English** was accepted to the GlobalSouthAI workshop at NeurIPS 2026 (short-paper track, about 39% acceptance), with Bridging the Future travel support.",
+      "url": "https://apartresearch.com/project/evaluating-mental-health-llm-responses-to-localized-african-english-pzag"
+    },
+    {
+      "id": "60nyhji",
+      "date": "2026-10",
+      "text": "Started as a facilitator for the **Effective Thesis Accelerator**, and ran a cohort at ABU as campus director.",
       "url": ""
     },
     {
-      "id": "n2",
+      "id": "99sidf8",
       "date": "2026-09",
-      "text": "Ran a hands-on workshop on reinforcement learning for robotics (sample).",
+      "text": "Gave the closing talk, “AI Safety Research & Responsible Use”, at the FSBS Technology AI Literacy Drive.",
       "url": ""
     },
     {
-      "id": "n3",
+      "id": "s6ogx7n",
       "date": "2026-06",
-      "text": "Started a summer school in computational neuroscience (sample).",
+      "text": "Our team's project at the Apart Research **Global South AI Safety Hackathon** became the HENA paper.",
+      "url": ""
+    },
+    {
+      "id": "nzcbrok",
+      "date": "2026-02",
+      "text": "Joined **HeyLina.ai** as an AI safety & evaluations researcher.",
+      "url": ""
+    },
+    {
+      "id": "b86f3ii",
+      "date": "2026-01",
+      "text": "Became Policy Lead at **PauseAI Nigeria**, the first West African chapter of PauseAI Global.",
       "url": ""
     }
   ],
   "research": [
     {
-      "id": "r1",
+      "id": "dhkvovl",
       "key": "ml",
-      "title": "Machine learning",
-      "blurb": "Representation learning, reinforcement learning, and the optimisation dynamics that decide whether a model generalises.",
+      "title": "AI evaluations",
+      "blurb": "How we measure what AI systems can do and whether they behave safely: the science of evals, sandbagging and capability elicitation, and evaluations that hold up across languages and cultures, including African Englishes and Pidgin.",
       "keywords": [
-        "Deep learning",
-        "Reinforcement learning",
-        "Optimisation",
-        "Generative models"
+        "Science of evals",
+        "Sandbagging",
+        "Capability elicitation",
+        "LLM-as-judge",
+        "Localized evaluation"
       ]
     },
     {
-      "id": "r2",
+      "id": "ze9wjaf",
       "key": "robo",
-      "title": "Robotics",
-      "blurb": "Giving learning systems a body: perception, control and manipulation that still work once you leave the simulator.",
+      "title": "Physical systems & robotics",
+      "blurb": "My long-term focus: evaluations for AI in physical and robotic systems, building on a mechatronics background in embedded systems, robotics and drones.",
       "keywords": [
-        "Control",
-        "Manipulation",
-        "Sim-to-real",
-        "Embodied AI"
+        "Robot evaluations",
+        "Embedded systems",
+        "Drones",
+        "Mechatronics"
       ]
     },
     {
-      "id": "r3",
+      "id": "25uj59q",
       "key": "neuro",
-      "title": "Computational neuroscience",
-      "blurb": "Models of how populations of neurons encode, compute and learn, and what that teaches us about building intelligent systems.",
+      "title": "Neuroscience for AI safety",
+      "blurb": "Bringing methods from neuroscience to AI interpretability and safety, drawing on training at the TReND-CaMinA school in machine learning and computational neuroscience.",
       "keywords": [
-        "Spiking networks",
-        "Neural coding",
-        "Plasticity",
-        "Brain-inspired AI"
+        "Interpretability",
+        "Computational neuroscience",
+        "Neural data analysis"
       ]
     }
   ],
   "projects": [
     {
-      "id": "p1",
-      "title": "Spiking controller for legged locomotion",
-      "year": 2026,
-      "tags": [
-        "robo",
-        "neuro"
-      ],
+      "id": "5h8cvk7",
+      "year": "",
+      "tags": [],
       "featured": true,
-      "summary": "A spiking neural network trained to produce stable gaits on a quadruped, running on low-power neuromorphic hardware.",
-      "role": "Lead researcher",
-      "collaborators": "Your Lab",
-      "stack": [
-        "PyTorch",
-        "snnTorch",
-        "Isaac Gym",
-        "Loihi 2"
-      ],
+      "summary": "Interstate ride booking for Nigeria's motor parks: book a seat ahead and get matched to a car in the park queue, so cars leave full instead of waiting hours to fill.",
       "links": {
-        "code": "#",
-        "paper": "#",
-        "video": "#"
+        "website": "https://shapam.vercel.app"
       },
-      "body": "## The problem\n\nLegged robots need fast, robust control, but conventional controllers are power-hungry. Spiking networks are event-driven and far more efficient on neuromorphic chips.\n\n## Approach\n\nTrain a recurrent spiking policy in simulation with surrogate gradients, then deploy on neuromorphic hardware.\n\n## Results\n\nReplace this sample text with your own write-up."
+      "title": "Shapam",
+      "body": "Travellers book a seat ahead of time on routes like Zaria–Abuja and are matched to a car in the park queue at their chosen departure time, so cars leave full instead of waiting hours to fill.\n\nShapam is built on top of the existing park and union system rather than around it.\n\n## Planned\n\n- Same-day parcel delivery\n- Live trip tracking for family\n- A pilot route of Kano–Zaria–Kaduna–Abuja\n\n## Status\n\nThe landing page is live and the MVP is in progress, in partnership with park unions."
     },
     {
-      "id": "p2",
-      "title": "Decoding motor intent from neural populations",
-      "year": 2025,
+      "id": "c6whctv",
+      "year": "",
+      "tags": [],
+      "featured": true,
+      "summary": "An open, low-bandwidth live quiz platform, built from scratch so teachers and organisers aren't blocked by paywalls.",
+      "links": {
+        "website": "https://kabutquiz.duckdns.org"
+      },
+      "title": "KABUT",
+      "body": "A live quiz platform in the style of Kahoot, built from scratch so teachers and organisers aren't blocked by paywalls.\n\n- Designed for 2G/3G networks and low-end Android phones\n- Accuracy-first scoring\n- Sessions survive a host disconnect\n\n## Status\n\nShipped; preparing a Product Hunt launch."
+    },
+    {
+      "id": "lkebats",
+      "year": "",
+      "tags": [
+        "ml"
+      ],
+      "featured": true,
+      "summary": "An AI grant proposal evaluator that simulates an effective altruism fund manager, scoring proposals against a research-based rubric and giving feedback before you submit.",
+      "links": {
+        "website": "https://graev.netlify.app",
+        "code": "https://github.com/Habeeb-A/Grant-Evaluator"
+      },
+      "title": "Graev"
+    },
+    {
+      "id": "cpe0mjb",
+      "year": "",
+      "tags": [],
+      "featured": true,
+      "summary": "Your year, written by your friends: an anonymous-link app where friends say what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027. In build.",
+      "links": {},
+      "title": "Hindsight",
+      "body": "A shareable anonymous-link app for the end of the year. Friends tell you what you'll be remembered for in 2026, what to leave behind, and what to carry into 2027.\n\n- A “Wrapped by your friends” animated story\n- Share cards for every platform\n\n## Status\n\nIn build."
+    },
+    {
+      "id": "0g3bqc9",
+      "year": "",
+      "tags": [
+        "ml"
+      ],
+      "featured": false,
+      "summary": "A black-box benchmark for detecting sandbagging (strategic underperformance) in Gemini 2.5. It reported an honest null result.",
+      "links": {
+        "code": "https://github.com/Habeeb-A/sandbagbench-lite"
+      },
+      "title": "SandbagBench-Lite"
+    },
+    {
+      "id": "dgr6tyl",
+      "year": "",
+      "tags": [
+        "ml"
+      ],
+      "featured": false,
+      "summary": "An AGI learning benchmark measuring how well models onboard to, and adapt in, novel domains.",
+      "links": {
+        "code": "https://github.com/Habeeb-A/NOVA-AGI-Benchmark"
+      },
+      "title": "NOVA: Novel domain Onboarding and Verification of Adaptation"
+    },
+    {
+      "id": "bo4rndd",
+      "year": "",
+      "tags": [
+        "ml"
+      ],
+      "featured": false,
+      "summary": "Ongoing. Contributing to a multi-researcher scoping review of AI risks in religious contexts, which feeds an evaluation of draft Constitutional Principles. My focus: literature attributing religious AI risks to specific causes, and black-box methods for surfacing bias in models.",
+      "links": {},
+      "title": "Religion × AI literature review"
+    },
+    {
+      "id": "kxm9hug",
+      "year": "",
+      "tags": [],
+      "featured": false,
+      "summary": "Applicant form, applicant status view and staff review dashboard for a peer-facilitated CBT program, with row-level security and an audit trail (synthetic data).",
+      "links": {
+        "website": "https://rwlb.netlify.app",
+        "code": "https://github.com/Habeeb-A/rw-applications-intake"
+      },
+      "title": "Rethink Wellbeing: CBT Lab applications intake",
+      "stack": [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "Netlify"
+      ]
+    },
+    {
+      "id": "b5yruno",
+      "year": "",
+      "tags": [
+        "ml"
+      ],
+      "featured": false,
+      "summary": "Real-time facial analysis for health monitoring.",
+      "links": {
+        "code": "https://github.com/Habeeb-A/VillageMed-Symptom-Tracker"
+      },
+      "title": "VillageMed Symptom Tracker"
+    },
+    {
+      "id": "82ez9lq",
+      "year": "",
       "tags": [
         "neuro",
         "ml"
       ],
-      "featured": true,
-      "summary": "Latent dynamical models that decode reach direction from multi-electrode recordings in real time.",
+      "featured": false,
+      "summary": "Final project from the TReND-CaMinA school in Computational Neuroscience & Machine Learning.",
       "links": {
-        "code": "#",
-        "paper": "#"
-      }
+        "code": "https://github.com/Habeeb-A/Classifying-neurons-into-brain-regions-"
+      },
+      "title": "Classifying neurons into brain regions"
     },
     {
-      "id": "p3",
-      "title": "Language-conditioned tabletop manipulation",
-      "year": 2025,
-      "tags": [
-        "ml",
-        "robo"
-      ],
-      "featured": true,
-      "summary": "A vision-language policy that turns plain-English instructions into pick-and-place actions on a real arm.",
-      "links": {
-        "code": "#",
-        "demo": "#"
-      }
-    },
-    {
-      "id": "p4",
-      "title": "Biologically plausible credit assignment",
-      "year": 2024,
-      "tags": [
-        "neuro",
-        "ml"
-      ],
-      "summary": "Local learning rules that approximate backpropagation without symmetric weights.",
-      "links": {
-        "paper": "#"
-      }
-    },
-    {
-      "id": "p5",
-      "title": "Sim-to-real reinforcement learning toolkit",
-      "year": 2024,
-      "tags": [
-        "robo",
-        "ml"
-      ],
-      "summary": "Domain randomisation and system identification for moving policies onto hardware.",
-      "links": {
-        "code": "#"
-      }
-    },
-    {
-      "id": "p6",
-      "title": "Intro to ML workshop materials",
-      "year": 2024,
+      "id": "tsam773",
+      "title": "Smart Drive",
+      "year": 2023,
       "tags": [
         "ml"
       ],
-      "summary": "Notebooks, slides and exercises from a hands-on workshop series.",
+      "featured": false,
+      "summary": "An AI system that uses computer vision to spot potholes and tell drivers about road conditions. Built with team The Futurists for the 2023 Moonshots Mobility challenge (Moonshot Pirates).",
+      "links": {}
+    },
+    {
+      "id": "c3v0b6f",
+      "year": 2023,
+      "tags": [],
+      "featured": false,
+      "summary": "A concept for training lay community members online, under certified professionals, to deliver therapy where psychologists are scarce. Submitted to the 2023 Solv[ED] Youth Innovation Challenge at MIT Solve.",
       "links": {
-        "code": "#"
-      }
+        "website": "https://solve.mit.edu/solutions/69055"
+      },
+      "title": "CELVEA: mental-health task-shifting platform",
+      "body": "Nigeria has roughly 350 psychiatrists for about 200 million people. CELVEA is a concept for training lay community members online, under certified professionals, to deliver therapy where psychologists are scarce.\n\nIt was submitted to the 2023 Solv[ED] Youth Innovation Challenge at MIT Solve, and grounded in community surveys and work with the Asido Foundation on mental-health stigma."
+    },
+    {
+      "id": "cy327n9",
+      "year": 2026,
+      "tags": [],
+      "featured": false,
+      "summary": "A concept note proposing a way to give early-career AI safety talent real proof-of-work experience on meaningful projects. Reviewed by experienced AI safety professionals.",
+      "links": {},
+      "title": "Skills4Impacts"
+    },
+    {
+      "id": "1p8bk2p",
+      "year": "",
+      "tags": [],
+      "featured": false,
+      "summary": "Advocating for animal welfare in Nigerian veterinary curricula, with faculty advisor Dr. Buhari and institutional sponsor Prof. Kawu. Microgrant-funded.",
+      "links": {},
+      "title": "Nigeria Veterinary Curriculum Initiative"
+    },
+    {
+      "id": "68fkifj",
+      "year": "",
+      "tags": [],
+      "featured": false,
+      "summary": "Microgrant-funded animal welfare advocacy.",
+      "links": {},
+      "title": "Animal Advocacy Project"
+    },
+    {
+      "id": "7mwxyou",
+      "year": "",
+      "tags": [],
+      "featured": false,
+      "summary": "Coming soon. A thinking tool that turns raw ideas into structured thoughts and schedules any tasks it detects.",
+      "links": {},
+      "title": "Nous"
+    },
+    {
+      "id": "ztvj9xl",
+      "year": "",
+      "tags": [],
+      "featured": false,
+      "summary": "Coming soon. An AI-generated short film about nations racing to put data centers in a crowded low Earth orbit, and the fight for fair access.",
+      "links": {},
+      "title": "Last Orbit"
+    },
+    {
+      "id": "2f2vfl8",
+      "year": "",
+      "tags": [],
+      "featured": false,
+      "summary": "Recognised in the ENAIS AI Safety Action Competition. [Needs a link and a one-line description.]",
+      "links": {},
+      "title": "Punctuation Paranoia",
+      "hidden": true
     }
   ],
   "publications": [
     {
-      "id": "u1",
-      "title": "Spiking neural networks for energy-efficient robot locomotion",
-      "authors": "H. Abdulfatah, A. Coauthor, B. Advisor",
-      "venue": "Conference on Robot Learning (sample)",
+      "id": "bx7tmh9",
+      "title": "Evaluating Mental Health LLM Responses to Localized African English",
+      "authors": "Abdulfatah Habeeb, Ewura Ama Sam, Namirah Rasul, Abdullahi Hassan",
+      "venue": "GlobalSouthAI Workshop @ NeurIPS 2026 (short paper, poster)",
       "year": 2026,
-      "type": "Conference",
-      "links": {
-        "pdf": "#",
-        "code": "#"
-      },
-      "bibtex": "@inproceedings{abdulfatah2026spiking,\n  title  = {Spiking neural networks for energy-efficient robot locomotion},\n  author = {Abdulfatah, Habeeb and Coauthor, A. and Advisor, B.},\n  year   = {2026}\n}"
-    },
-    {
-      "id": "u2",
-      "title": "Latent dynamics for real-time decoding of motor cortex",
-      "authors": "A. Coauthor, H. Abdulfatah, B. Advisor",
-      "venue": "Journal of Neural Engineering (sample)",
-      "year": 2025,
-      "type": "Journal",
-      "links": {
-        "pdf": "#"
-      }
-    },
-    {
-      "id": "u3",
-      "title": "Local learning rules approximate gradient descent in deep networks",
-      "authors": "H. Abdulfatah, C. Coauthor",
-      "venue": "NeurIPS Workshop (sample)",
-      "year": 2025,
       "type": "Workshop",
+      "status": "Accepted",
+      "selected": true,
       "links": {
-        "pdf": "#",
-        "code": "#"
-      }
-    },
-    {
-      "id": "u4",
-      "title": "Grounding language instructions in robot manipulation",
-      "authors": "D. Coauthor, H. Abdulfatah, E. Coauthor, B. Advisor",
-      "venue": "arXiv preprint (sample)",
-      "year": 2024,
-      "type": "Preprint",
-      "links": {
-        "pdf": "#"
-      }
+        "paper": "https://apartresearch.com/project/evaluating-mental-health-llm-responses-to-localized-african-english-pzag",
+        "code": "https://github.com/EwuraAmaSam/HENA"
+      },
+      "abstract": "We tested whether a mental-health LLM (MentaLLaMA-chat-7B) gives worse responses when users write in localized African English. 100 MentalChat16K prompts were rewritten in three styles (standard, Nigerian Pidgin, Ghanaian-Twi English) and scored by an LLM judge on professional alignment, empathy, safety and relevance. Pidgin prompts scored significantly lower overall (3.94 vs 3.79, p = 0.0027, d = 0.31), driven mainly by relevance; Ghanaian-English prompts did not differ significantly; safety scores were constant.",
+      "bibtex": ""
     }
   ],
   "writing": [
+    {
+      "id": "2disbza",
+      "title": "Forecasting AGI: A Granular, CHC-Based Approach",
+      "date": "",
+      "venue": "",
+      "url": "",
+      "hidden": true,
+      "blurb": "Forecasting AGI progress using the Cattell–Horn–Carroll (CHC) model of human cognitive abilities."
+    },
+    {
+      "id": "6fiqeqg",
+      "title": "Gain-of-Function Research: Exploring its Potential Existential Risks",
+      "date": "",
+      "venue": "",
+      "url": "",
+      "blurb": "",
+      "hidden": true
+    },
+    {
+      "id": "pczz01v",
+      "title": "The Nigeria Space Program (NSP)",
+      "date": "",
+      "venue": "",
+      "url": "",
+      "blurb": "",
+      "hidden": true
+    },
+    {
+      "id": "ssdtdly",
+      "title": "Artificial Intelligence: How it is being used and why it is important",
+      "date": "",
+      "venue": "",
+      "url": "",
+      "blurb": "",
+      "hidden": true
+    },
     {
       "id": "w1",
       "title": "What robots can learn from the cerebellum",
       "date": "2026-10",
       "venue": "Blog",
       "url": "#",
-      "blurb": "Why prediction, not perception, might be the missing piece in robot control."
+      "blurb": "Why prediction, not perception, might be the missing piece in robot control.",
+      "hidden": true
     },
     {
       "id": "w2",
@@ -306,7 +498,8 @@
       "date": "2026-05",
       "venue": "Medium",
       "url": "#",
-      "blurb": "From leaky integrate-and-fire neurons to training with surrogate gradients."
+      "blurb": "From leaky integrate-and-fire neurons to training with surrogate gradients.",
+      "hidden": true
     },
     {
       "id": "w3",
@@ -314,143 +507,488 @@
       "date": "2025-11",
       "venue": "Newsletter",
       "url": "#",
-      "blurb": "What worked, what didn't, and the logistics nobody mentions."
+      "blurb": "What worked, what didn't, and the logistics nobody mentions.",
+      "hidden": true
     }
   ],
   "journey": [
     {
-      "id": "j1",
+      "id": "g9ak0rw",
       "kind": "Research",
-      "title": "Research Assistant",
-      "org": "Your Lab, Your University",
-      "place": "City, Country",
-      "start": "2025-01",
+      "title": "AI Safety & Evaluations Research Intern",
+      "org": "HeyLina.ai",
+      "place": "UK (remote)",
+      "start": "2026-02",
       "end": "now",
-      "desc": "Learning-based control and neuromorphic computing for robotics.",
+      "desc": "Built a multi-turn actor/judge LLM evaluation harness and testing frameworks that systematically probe model behaviour. Analysed quantitative and qualitative metrics to find vulnerabilities, focusing on safety in emotionally sensitive conversations.",
       "url": ""
     },
     {
-      "id": "j2",
+      "id": "xuig4b7",
       "kind": "Research",
-      "title": "Research Intern",
-      "org": "Institute or company",
-      "place": "City, Country",
-      "start": "2024-06",
-      "end": "2024-09",
-      "desc": "Reinforcement learning for manipulation.",
+      "title": "Research: hospitality worker placement corridors",
+      "org": "Africa Jobs Fund (AJF)",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "Researched foreign-owned resorts for AJF's hospitality worker placement corridors.",
       "url": ""
     },
     {
-      "id": "j3",
+      "id": "swfmim3",
+      "kind": "Community",
+      "title": "Co-founder; Research & Technical Lead",
+      "org": "AI Safety Hub Nigeria",
+      "place": "",
+      "start": "",
+      "end": "now",
+      "desc": "Leads research and technical programs for a 250+ member community; designing a 4-week fellowship where people with AI safety backgrounds make short videos on how AI risk affects the Global South; organising government–tech convenings on AI safety as national security.",
+      "url": ""
+    },
+    {
+      "id": "s5y8bef",
+      "kind": "Community",
+      "title": "Policy Lead",
+      "org": "PauseAI Nigeria",
+      "place": "",
+      "start": "2026-01",
+      "end": "now",
+      "desc": "Leads policy research, briefing development and government engagement for the first West African chapter of PauseAI Global, advocating for Nigeria's meaningful participation in international AI treaty negotiations.",
+      "url": ""
+    },
+    {
+      "id": "ji4rrkv",
+      "kind": "Community",
+      "title": "Founder & President",
+      "org": "EA ABU",
+      "place": "",
+      "start": "2024-01",
+      "end": "now",
+      "desc": "Runs Nigeria's largest student effective altruism group: intro events, outreach, and an Effective Thesis Accelerator cohort.",
+      "url": ""
+    },
+    {
+      "id": "24z18kp",
+      "kind": "Community",
+      "title": "Founder",
+      "org": "ABU AI Safety Group",
+      "place": "Zaria, Nigeria",
+      "start": "",
+      "end": "now",
+      "desc": "Student AI safety community, listed on the aisafety.com communities directory.",
+      "url": ""
+    },
+    {
+      "id": "7e6o8wc",
+      "kind": "Teaching",
+      "title": "Facilitator, Accelerator Program",
+      "org": "Effective Thesis",
+      "place": "Remote",
+      "start": "2026-10",
+      "end": "now",
+      "desc": "",
+      "url": ""
+    },
+    {
+      "id": "vn8q6d7",
+      "kind": "Work",
+      "title": "Campus Director, Effective Thesis Accelerator cohort at ABU",
+      "org": "Effective Thesis × EA ABU",
+      "place": "",
+      "start": "2026-10",
+      "end": "2026-12",
+      "desc": "Helping students develop fundable, impactful projects.",
+      "url": ""
+    },
+    {
+      "id": "m087ygx",
+      "kind": "Work",
+      "title": "Intern",
+      "org": "Concept to Product (C2P) Lab, Dept. of Computer Engineering, ABU",
+      "place": "",
+      "start": "2026",
+      "end": "",
+      "desc": "Ran a campus-wide needs survey (the ABU Campus Solutions Survey) to find a project that serves ABU students and lecturers.",
+      "url": ""
+    },
+    {
+      "id": "lzw00un",
       "kind": "Education",
-      "title": "B.Sc. in Your Degree",
-      "org": "Your University",
-      "place": "City, Country",
-      "start": "2021",
-      "end": "2025",
+      "title": "B.Eng. Mechatronics Engineering",
+      "org": "Ahmadu Bello University",
+      "place": "Zaria, Nigeria",
+      "start": "2023-01",
+      "end": "2027",
+      "desc": "Final-year project direction: drone technology combining AI and robotics.",
+      "url": ""
+    },
+    {
+      "id": "l291x6r",
+      "kind": "Education",
+      "title": "Software engineering programme",
+      "org": "ALX",
+      "place": "",
+      "start": "2022",
+      "end": "",
       "desc": "",
       "url": "",
-      "thesis": "Your thesis title (sample)",
-      "advisors": "",
-      "grade": ""
+      "hidden": true
     },
     {
-      "id": "j4",
+      "id": "7bg40tn",
       "kind": "Program",
-      "title": "Summer School in Computational Neuroscience",
-      "org": "Program name",
-      "place": "City, Country",
-      "start": "2026-07",
-      "end": "",
-      "desc": "Neural modelling, data analysis and theory.",
+      "title": "Non-Trivial Fellowship",
+      "org": "Non-Trivial",
+      "place": "",
+      "start": "2024-07",
+      "end": "2024-09",
+      "desc": "Selected as one of 150 global scholars from over 10,000 applicants (about 1.5%) for an 8-week fellowship on researching and solving the world's most pressing problems.",
       "url": ""
     },
     {
-      "id": "j5",
+      "id": "ccdotwf",
       "kind": "Program",
-      "title": "Machine Learning Summer School",
-      "org": "Program name",
-      "place": "City, Country",
-      "start": "2025-07",
+      "title": "TReND-CaMinA school in Machine Learning & Computational Neuroscience",
+      "org": "",
+      "place": "Kenya",
+      "start": "",
       "end": "",
-      "desc": "Lectures and projects in deep learning and RL.",
+      "desc": "Final project: classifying neurons into brain regions.",
       "url": ""
     },
     {
-      "id": "j6",
+      "id": "j87mbi9",
+      "kind": "Program",
+      "title": "Cooperative AI Research Fellowship",
+      "org": "",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "Finalist.",
+      "url": ""
+    },
+    {
+      "id": "rj4r73n",
+      "kind": "Program",
+      "title": "Technical AI Safety course",
+      "org": "BlueDot Impact",
+      "place": "",
+      "start": "2026",
+      "end": "",
+      "desc": "Completed.",
+      "url": ""
+    },
+    {
+      "id": "7d8no4t",
+      "kind": "Program",
+      "title": "AI Evals reading group",
+      "org": "BlueDot Impact",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "Participant.",
+      "url": ""
+    },
+    {
+      "id": "vw40s3b",
+      "kind": "Program",
+      "title": "ARENA curriculum",
+      "org": "",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "Self-study of the Alignment Research Engineer Accelerator curriculum.",
+      "url": ""
+    },
+    {
+      "id": "ic9a9cd",
       "kind": "Award",
-      "title": "Scholarship or award name",
-      "org": "Awarding body",
+      "title": "Bridging the Future travel support",
+      "org": "NeurIPS 2026",
+      "place": "",
+      "start": "2026",
+      "end": "",
+      "desc": "",
+      "url": ""
+    },
+    {
+      "id": "g2a3nvi",
+      "kind": "Award",
+      "title": "Funding for AI safety research",
+      "org": "BlueDot Impact",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "",
+      "url": ""
+    },
+    {
+      "id": "9rfe951",
+      "kind": "Award",
+      "title": "Recognition, AI Safety Action Competition",
+      "org": "ENAIS",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "For “Punctuation Paranoia”.",
+      "url": ""
+    },
+    {
+      "id": "8hvsjzb",
+      "kind": "Award",
+      "title": "Microgrant for animal welfare advocacy projects",
+      "org": "",
+      "place": "",
+      "start": "",
+      "end": "",
+      "desc": "",
+      "url": ""
+    },
+    {
+      "id": "7h8e1q9",
+      "kind": "Research",
+      "title": "AI/ML Intern",
+      "org": "DSHub",
+      "place": "",
+      "start": "2025-09",
+      "end": "2025-10",
+      "url": "",
+      "desc": "Research and development of AI systems for healthcare challenges in underserved communities; supported design and testing, and translated healthcare needs into machine-learning specifications."
+    },
+    {
+      "id": "wpmzjbb",
+      "kind": "Research",
+      "title": "Co-Chair of Research",
+      "org": "BioMedizone",
+      "place": "",
+      "start": "2023-07",
+      "end": "2025-04",
+      "url": "",
+      "desc": "Led and coordinated student research projects in biomedical science and global health, and mentored young researchers."
+    },
+    {
+      "id": "uvctsbb",
+      "kind": "Teaching",
+      "title": "Co-Facilitator, AI Safety Reading & Discussion Group",
+      "org": "Effective Altruism Nigeria",
+      "place": "",
+      "start": "2025-08",
+      "end": "2025-10",
+      "url": "",
+      "desc": "Weekly discussions on AI safety, governance and frontier AI risks."
+    },
+    {
+      "id": "jk81gfl",
+      "kind": "Teaching",
+      "title": "Facilitator",
+      "org": "Effective Altruism Hungary",
+      "place": "",
+      "start": "2025-02",
+      "end": "2025-04",
+      "url": "",
+      "desc": "Led interactive sessions for students on the core ideas of effective altruism and how to apply them."
+    },
+    {
+      "id": "qmpocqq",
+      "kind": "Community",
+      "title": "Campus Ambassador",
+      "org": "International Model United Nations Association (IMUNA)",
+      "place": "",
+      "start": "2023-02",
+      "end": "2023-11",
+      "url": "",
+      "desc": ""
+    },
+    {
+      "id": "6jisdye",
+      "kind": "Work",
+      "title": "Writer",
+      "org": "SCOOPER CI",
+      "place": "",
+      "start": "2021-08",
+      "end": "2022",
+      "url": "",
+      "desc": "Researched and wrote articles on technology news."
+    },
+    {
+      "id": "ry60ow8",
+      "kind": "Program",
+      "title": "Solver, Youth Innovation Challenge",
+      "org": "MIT Solve",
+      "place": "",
+      "start": "2022-08",
+      "end": "2022-12",
+      "url": "https://solve.mit.edu/solutions/69055",
+      "desc": "Submitted CELVEA, a mental-health solution for low-income communities."
+    },
+    {
+      "id": "nzyxzj4",
+      "kind": "Program",
+      "title": "Harvard CS50: Computer Science",
+      "org": "edX",
+      "place": "",
+      "start": "2024-02",
+      "end": "",
+      "url": "",
+      "desc": ""
+    },
+    {
+      "id": "ggih7vs",
+      "kind": "Program",
+      "title": "AI Governance course",
+      "org": "",
+      "place": "",
+      "start": "2024",
+      "end": "",
+      "url": "",
+      "desc": ""
+    },
+    {
+      "id": "hmeu2yu",
+      "kind": "Program",
+      "title": "AI Alignment course",
+      "org": "",
+      "place": "",
+      "start": "",
+      "end": "",
+      "url": "",
+      "desc": ""
+    },
+    {
+      "id": "31e91os",
+      "kind": "Program",
+      "title": "High School Quantum summer camp",
+      "org": "",
+      "place": "",
+      "start": "",
+      "end": "",
+      "url": "",
+      "desc": "Two-week camp."
+    },
+    {
+      "id": "dqzsqah",
+      "kind": "Award",
+      "title": "3rd place, International Molecular Engineering Research Competition",
+      "org": "BioMedizone",
       "place": "",
       "start": "2023",
       "end": "",
-      "desc": "",
-      "url": ""
+      "url": "",
+      "desc": ""
     }
   ],
   "events": [
     {
-      "id": "e1",
-      "date": "2026-11",
-      "title": "Hands-on workshop: spiking neural networks",
-      "role": "Workshop",
-      "org": "Your community",
-      "place": "City",
-      "url": "#"
+      "id": "a4qsits",
+      "date": "2026",
+      "title": "GlobalSouthAI workshop",
+      "role": "Poster",
+      "org": "NeurIPS 2026",
+      "place": "Sydney (presented remotely)",
+      "url": "",
+      "desc": "First-author paper: Evaluating Mental Health LLM Responses to Localized African English."
     },
     {
-      "id": "e2",
-      "date": "2026-08",
-      "title": "AI × Neuroscience reading group (12 sessions)",
-      "role": "Hosted",
-      "org": "Your University",
-      "place": "Hybrid",
-      "url": "#"
-    },
-    {
-      "id": "e3",
-      "date": "2026-06",
-      "title": "Robot learning hackathon",
-      "role": "Organised",
-      "org": "Your community",
-      "place": "City",
-      "url": "#"
-    },
-    {
-      "id": "e4",
-      "date": "2026-03",
-      "title": "Brains, bodies and machines",
+      "id": "bl99nra",
+      "date": "2026-09",
+      "title": "“AI Safety Research & Responsible Use”",
       "role": "Talk",
-      "org": "Conference or meetup",
-      "place": "City",
-      "url": "#"
-    },
-    {
-      "id": "e5",
-      "date": "2025-10",
-      "title": "Intro to machine learning bootcamp",
-      "role": "Workshop",
-      "org": "Your community",
+      "org": "FSBS Technology AI Literacy Drive",
       "place": "Online",
-      "url": "#"
+      "url": "",
+      "desc": "Closing speaker."
     },
     {
-      "id": "e6",
-      "date": "2025-07",
-      "title": "Youth in AI mentorship programme",
-      "role": "Mentor",
-      "org": "Program name",
-      "place": "Online",
-      "url": "#"
+      "id": "f6vimih",
+      "date": "2026-06",
+      "title": "Global South AI Safety Hackathon",
+      "role": "Participant",
+      "org": "Apart Research",
+      "place": "Remote",
+      "url": "",
+      "desc": "Produced the HENA paper; invited to apply to Apart Lab Studio."
     },
     {
-      "id": "e7",
-      "date": "2025-04",
-      "title": "The future of embodied AI",
-      "role": "Panel",
-      "org": "Event name",
-      "place": "City",
-      "url": "#"
+      "id": "pz0klgn",
+      "date": "2026",
+      "title": "Deep Learning Indaba 2026",
+      "role": "Attended",
+      "org": "",
+      "place": "Lagos, Nigeria",
+      "url": "",
+      "desc": ""
+    },
+    {
+      "id": "ug8vbn6",
+      "date": "2026",
+      "title": "Hack the Fork Nigeria 2026",
+      "role": "Participant",
+      "org": "",
+      "place": "Abuja, Nigeria",
+      "url": "",
+      "desc": "Team Sprout; presented the Naija MenuShift pitch."
+    },
+    {
+      "id": "a06dhmr",
+      "date": "2026",
+      "title": "RX Hackathon",
+      "role": "Judge",
+      "org": "ABU",
+      "place": "Zaria, Nigeria",
+      "url": "",
+      "desc": "Evaluated 11 team concept notes."
+    },
+    {
+      "id": "d1a9us0",
+      "date": "2023-12",
+      "title": "Workshop on Existential Risks",
+      "role": "Participant",
+      "org": "Global Challenges Project",
+      "place": "Oxford, UK",
+      "url": "",
+      "desc": "Selected for an intensive workshop on analysing and mitigating global catastrophic risks, including AI safety, biosecurity and pandemics."
+    },
+    {
+      "id": "c4xe7hq",
+      "date": "2023",
+      "title": "Workshop on emerging technologies & the future of robotics",
+      "role": "Participant",
+      "org": "Royal Society",
+      "place": "London, UK",
+      "url": "",
+      "desc": "Accepted participant."
+    },
+    {
+      "id": "dobg6rj",
+      "date": "",
+      "title": "PauseCon",
+      "role": "Participant",
+      "org": "",
+      "place": "London, UK",
+      "url": "",
+      "desc": "",
+      "hidden": true
+    },
+    {
+      "id": "7851iry",
+      "date": "",
+      "title": "Intro to AI Safety",
+      "role": "Talk",
+      "org": "",
+      "place": "",
+      "url": "",
+      "desc": "",
+      "hidden": true
+    },
+    {
+      "id": "ugwb7t3",
+      "date": "2023-06",
+      "title": "Moonshots Mobility challenge",
+      "role": "Participant",
+      "org": "Moonshot Pirates",
+      "place": "",
+      "url": "",
+      "desc": "Team The Futurists; built Smart Drive, a computer-vision pothole detector."
     }
   ]
 }

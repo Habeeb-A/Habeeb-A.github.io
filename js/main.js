@@ -191,7 +191,7 @@
 
   /* ------------------------------------------------------------ experience */
   {
-    const GROUPS = [["Research", "Research"], ["Education", "Education"], ["Work", "Work"], ["Teaching", "Teaching"], ["Program", "Programs, schools & fellowships"], ["Award", "Awards & honours"]];
+    const GROUPS = [["Research", "Research"], ["Community", "Community & leadership"], ["Work", "Work"], ["Education", "Education"], ["Teaching", "Teaching & facilitation"], ["Program", "Programs, schools & fellowships"], ["Award", "Awards & honours"]];
     const extras = (j) => [
       j.grade && `<span class="hl">${esc(j.grade)}</span>`,
       j.thesis && `<span><i>Thesis</i> ${esc(j.thesis)}</span>`,
@@ -218,16 +218,19 @@
   {
     const items = visible(S.events).sort(C.byDateDesc("date"));
     const n = (roles) => items.filter((e) => roles.includes(e.role)).length;
+    const parts0 = items.some((e) => !["Participant", "Attended"].includes(e.role));
     const parts = [
       [n(["Hosted", "Organised", "Organized"]), (k) => `hosted or organised <em>${plural(k, "event")}</em>`],
       [n(["Workshop"]), (k) => `led <em>${plural(k, "workshop")}</em>`],
       [n(["Lecture"]), (k) => `taught <em>${plural(k, "guest lecture")}</em>`],
-      [n(["Talk", "Speaker", "Panel"]), (k) => `given <em>${plural(k, "talk")}</em> and panels`],
-      [n(["Mentor", "Judge"]), (k) => `mentored or judged in <em>${plural(k, "programme")}</em>`],
+      [n(["Talk", "Speaker", "Panel"]), (k) => `given <em>${plural(k, "talk")}</em>`],
+      [n(["Poster"]), (k) => `presented <em>${plural(k, "paper")}</em>`],
+      [n(["Mentor", "Judge"]), (k) => `mentored or judged at <em>${plural(k, "event")}</em>`],
+      [n(["Participant", "Attended"]), (k) => `taken part in <em>${k} ${parts0 ? "more" : plural(k, "event").replace(/^\d+ /, "")}</em>`],
     ].filter(([k]) => k > 0).map(([k, f]) => f(k));
     const since = Math.min(...items.map((e) => Math.floor(C.dateKey(e.date) / 100)).filter(Boolean));
     const sentence = parts.length ? `${Number.isFinite(since) ? `Since ${since}, I've ` : "I've "}${parts.length > 1 ? parts.slice(0, -1).join(", ") + " and " + parts.at(-1) : parts[0]}.` : "";
-    const cls = (r) => (["Hosted", "Organised", "Organized"].includes(r) ? "k-host" : ["Workshop", "Lecture"].includes(r) ? "k-teach" : ["Talk", "Speaker", "Panel"].includes(r) ? "k-talk" : "");
+    const cls = (r) => (["Hosted", "Organised", "Organized"].includes(r) ? "k-host" : ["Workshop", "Lecture"].includes(r) ? "k-teach" : ["Talk", "Speaker", "Panel", "Poster"].includes(r) ? "k-talk" : "");
     const LIMIT = 10;
     const rows = items.map((e, i) => {
       const inner = `<span class="d mono">${C.fmtMonth(e.date)}</span><span class="t">${esc(e.title)}${e.desc ? `<small>${esc(e.desc)}</small>` : ""}</span><span class="r mono ${cls(e.role)}">${esc(e.role || "")}</span><span class="w">${esc([e.org, e.place].filter(Boolean).join(" · "))}</span>`;

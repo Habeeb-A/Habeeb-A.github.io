@@ -35,7 +35,13 @@ window.Core = (() => {
     return m[2] ? `${MONTHS[+m[2] - 1]} ${m[1]}` : m[1];
   };
   const period = (start, end) => {
-    if (!start) return "";
+    const ongoing = /^(now|present|current|ongoing)$/i.test(end || "");
+    if (!start) {
+      if (ongoing) return "Current";
+      if (!end) return "";
+      const d = new Date();
+      return (dateKey(end) > d.getFullYear() * 100 + d.getMonth() + 1 ? "Expected " : "") + fmtMonth(end);
+    }
     if (!end) return fmtMonth(start);
     if (/^(now|present|current|ongoing)$/i.test(end)) return `${fmtMonth(start)} – now`;
     return `${fmtMonth(start)} – ${fmtMonth(end)}`;

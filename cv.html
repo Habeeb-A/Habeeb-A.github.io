@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=6">
   <style>
     body { background: #e9e6df; }
     .sheet { max-width: 820px; margin: 40px auto; background: #fff; color: #151515; padding: 64px 72px; box-shadow: 0 20px 60px -30px rgba(0,0,0,.25); font-size: 13.5px; line-height: 1.5; }
@@ -32,8 +32,8 @@
 <body>
   <div class="bar"><a href="./">← Back to site</a><button type="button" onclick="print()">Print / save as PDF</button></div>
   <article class="sheet" id="cv"></article>
-  <script src="data/content.js?v=4"></script>
-  <script src="js/core.js?v=4"></script>
+  <script src="data/content.js?v=6"></script>
+  <script src="js/core.js?v=6"></script>
   <script>
     (() => {
       const C = Core, S = C.S, P = S.profile, esc = C.esc, V = C.visible;
@@ -50,14 +50,16 @@
         ${P.about ? `<section class="cv-sec"><h2>Profile</h2><p>${esc(strip(C.paragraphs(P.about)[0]))}</p></section>` : ""}
         ${sec("Education", J("Education"))}
         ${sec("Research experience", J("Research"))}
+        ${sec("Community & leadership", J("Community"))}
         ${sec("Work experience", J("Work"))}
         ${sec("Publications", V(S.publications).sort((a, b) => (b.year || 0) - (a.year || 0)).map((p) => item(esc(p.year || ""), `<b>${esc(p.title)}</b>`, `${C.markAuthors(p.authors)}. <i>${esc(p.venue || "")}</i>${p.status ? ` (${esc(p.status)})` : ""}`)))}
         ${sec("Selected projects", V(S.projects).filter((p) => p.featured).map((p) => item(esc(p.year || ""), `<b>${esc(p.title)}</b>`, esc(p.summary || ""))))}
-        ${sec("Teaching", J("Teaching"))}
+        ${sec("Teaching & facilitation", J("Teaching"))}
         ${sec("Programs, schools & fellowships", J("Program"))}
         ${sec("Talks, workshops & events", V(S.events).sort(C.byDateDesc("date")).map((e) => item(C.fmtMonth(e.date), `<b>${esc(e.title)}</b> (${esc(e.role || "")})`, esc([e.org, e.place].filter(Boolean).join(", ")))))}
         ${sec("Awards & honours", J("Award"))}
-        ${sec("Writing", V(S.writing).sort(C.byDateDesc("date")).map((w) => item(C.fmtMonth(w.date), `<b>${esc(w.title)}</b>`, esc(w.venue || ""))))}`;
+        ${sec("Writing", V(S.writing).sort(C.byDateDesc("date")).map((w) => item(C.fmtMonth(w.date), `<b>${esc(w.title)}</b>`, esc(w.venue || ""))))}
+        ${sec("Skills", (P.skills || []).filter((x) => x.label && x.value).map((x) => item(esc(x.label), esc(x.value))))}`;
     })();
   </script>
 </body>
